@@ -47,7 +47,7 @@ const GEO_ENDPOINT = 'https://geocoding-api.open-meteo.com/v1/search';
 const WEATHER_ENDPOINT = 'https://api.open-meteo.com/v1/jma';
 const ICON_BASE_PATH = '/vite/widgets/';
 
-const name = i18n.ts._widgets.weather;
+const name = 'weather';
 
 const widgetPropsDef = {
 	showHeader: {
