@@ -234,6 +234,8 @@ export const paramDef = {
 				achievementEarned: notificationRecieveConfig,
 				app: notificationRecieveConfig,
 				test: notificationRecieveConfig,
+				unfollow: notificationRecieveConfig,
+				blocked: notificationRecieveConfig,
 			},
 		},
 		emailNotificationTypes: { type: 'array', items: {
