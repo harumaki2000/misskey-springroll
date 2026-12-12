@@ -6,16 +6,12 @@ SPDX-License-Identifier: AGPL-3.0-only
 <template>
 <PageWithHeader :actions="headerActions" :tabs="headerTabs">
 	<div class="_spacer" style="--MI_SPACER-w: 800px;">
-		<div ref="rootEl">
-			<div v-if="queue > 0" :class="$style.new"><button class="_buttonPrimary" :class="$style.newButton" @click="top()">{{ i18n.ts.newNoteRecived }}</button></div>
 			<div :class="$style.tl">
 				<MkStreamingNotesTimeline
-					ref="tlEl" :key="mutual"
+					ref="tlEl"
 					src="mutual"
 					:sound="true"
-					@queue="queueUpdated"
 				/>
-			</div>
 		</div>
 	</div>
 </PageWithHeader>
@@ -30,32 +26,21 @@ import { i18n } from '@/i18n.js';
 import { useRouter } from '@/router.js';
 
 const router = useRouter();
-const queue = ref(0);
-const tlEl = useTemplateRef('tlEl');
-const rootEl = useTemplateRef('rootEl');
-
-function queueUpdated(q) {
-	queue.value = q;
-}
-
-function top() {
-	scrollInContainer(rootEl.value, { top: 0 });
-}
 
 function settings() {
-	router.push('/settings/timeline');
+	router.push('/timeline/mutual');
 }
 
-const headerActions = computed(() => mutual.value ? [{
+const headerActions = computed(() => [{
 	icon: 'ti ti-settings',
 	text: i18n.ts.settings,
 	handler: settings,
-}] : []);
+}]);
 
 const headerTabs = computed(() => []);
 
 definePage(() => ({
-	title: mutual.value ? mutual.value.name : i18n.ts.mutual,
+	title: i18n.ts.mutualFollow,
 	icon: 'ti ti-users',
 }));
 </script>
