@@ -17,6 +17,7 @@ export const TIPS = [
 	'tl.local',
 	'tl.social',
 	'tl.global',
+	'tl.mutual',
 	'abuses',
 ] as const;
 
