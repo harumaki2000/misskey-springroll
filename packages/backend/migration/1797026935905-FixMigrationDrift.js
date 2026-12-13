@@ -1,6 +1,6 @@
 /*
- * SPDX-FileCopyrightText: harumaki2000
- * SPDX-License-Identifier: APGL-3.0-only
+ * SPDX-FileCopyrightText: syuilo and misskey-project
+ * SPDX-License-Identifier: AGPL-3.0-only
  */
 
 /**
