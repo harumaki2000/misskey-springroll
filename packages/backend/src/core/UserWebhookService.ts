@@ -18,7 +18,7 @@ export type UserWebhookPayload<T extends WebhookEventTypes> =
 	T extends 'note' | 'reply' | 'renote' | 'mention' ? {
 		note: Packed<'Note'>,
 	} :
-	T extends 'follow' | 'unfollow' ? {
+	T extends 'follow' | 'unfollow' | 'blocked' ? {
 		user: Packed<'UserDetailedNotMe'>,
 	} :
 	T extends 'followed' ? {

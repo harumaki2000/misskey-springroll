@@ -242,6 +242,10 @@ export class WebhookTestService {
 				send('unfollow', { user: await this.toPackedUserDetailedNotMe(dummyUser3) });
 				break;
 			}
+			case 'blocked': {
+				send('blocked', { user: await this.toPackedUserDetailedNotMe(dummyUser3) });
+				break;
+			}
 			// まだ実装されていない (#9485)
 			case 'reaction':
 				return;
