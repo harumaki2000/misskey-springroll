@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: harumaki2000
+ * SPDX-License-Identifier: APGL-3.0-only
+ */
+
 /**
  * @typedef {import('typeorm').MigrationInterface} MigrationInterface
  * @typedef {import('typeorm').QueryRunner} QueryRunner
