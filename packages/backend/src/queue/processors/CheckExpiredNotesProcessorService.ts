@@ -34,7 +34,7 @@ export class CheckExpiredNotesProcessorService {
 			where: {
 				expiresAt: LessThan(now),
 			},
-			select: ['id'],
+			select: { id: true },
 		});
 
 		if (expiredNotes.length > 0) {
