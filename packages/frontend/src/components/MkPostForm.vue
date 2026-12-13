@@ -476,7 +476,7 @@ function togglePoll() {
 }
 
 function addTag(tag: string) {
-	if(textareaEl.value) {
+	if (textareaEl.value) {
 	insertTextAtCursor(textareaEl.value, ` #${tag} `);
 	}
 }
@@ -774,7 +774,7 @@ async function onPaste(ev: ClipboardEvent) {
 			text: i18n.ts.quoteQuestion,
 		}).then(({ canceled }) => {
 		  if (canceled) {
-		  if(textareaEl.value) {
+		  if (textareaEl.value) {
 				insertTextAtCursor(textareaEl.value, paste);
 			  }
 				return;
@@ -791,7 +791,7 @@ async function onPaste(ev: ClipboardEvent) {
 			text: i18n.ts.attachAsFileQuestion,
 		}).then(({ canceled }) => {
 			if (canceled) {
-			if(textareaEl.value) {
+			if (textareaEl.value) {
 				insertTextAtCursor(textareaEl.value, paste);
 				}
 				return;
@@ -1148,7 +1148,7 @@ function cancel() {
 
 function insertMention() {
 	os.selectUser({ localOnly: localOnly.value, includeSelf: true }).then(user => {
-	if(textareaEl.value) {
+	if (textareaEl.value) {
 		insertTextAtCursor(textareaEl.value, '@' + Misskey.acct.toString(user) + ' ');
 		}
 	});

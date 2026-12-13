@@ -289,7 +289,7 @@ async function composeNotification(data: PushNotificationDataMap[keyof PushNotif
 		case 'unfollow':
 			return [i18n.ts.yougotUnfollow, {
 				body: getUserName(data.body.user),
-				icon: data.body.user.avaterUrl ?? undefined,
+				icon: data.body.user.avatarUrl ?? undefined,
 				badge: iconUrl('user-minus'),
 				data,
 				actions: [
