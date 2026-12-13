@@ -3474,14 +3474,6 @@ _serverSetupWizard:
     group_description: "信頼できる他の利用者を招待して、複数人で使う"
     open: "オープンサーバー"
     open_description: "不特定多数の利用者を受け入れる運営を行う"
-
-_admin:
-  approvals:
-    title: "申請の承認"
-    pending: "承認待ち"
-    approved: "承認済み"
-    rejected: "却下済み"
-
   openServerAdvice: "不特定多数の利用者を受け入れることはリスクが伴います。トラブルに対処できるよう、確実なモデレーション体制で運営することを推奨します。"
   openServerAntiSpamAdvice: "自サーバーがスパムの踏み台にならないように、reCAPTCHAといったアンチボット機能を有効にするなど、セキュリティについても細心の注意が必要です。"
   howManyUsersDoYouExpect: "どれくらいの人数を想定していますか？"
@@ -3510,6 +3502,13 @@ _admin:
     text1: "Misskeyは有志によって開発されている無料のソフトウェアです。"
     text2: "今後も開発を続けられるように、よろしければぜひカンパをお願いいたします。"
     text3: "支援者向け特典もあります！"
+
+_admin:
+  approvals:
+    title: "申請の承認"
+    pending: "承認待ち"
+    approved: "承認済み"
+    rejected: "却下済み"
 
 _uploader:
   editImage: "画像の編集"

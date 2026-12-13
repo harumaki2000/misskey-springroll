@@ -13002,26 +13002,6 @@ export interface Locale extends ILocale {
              */
             "open_description": string;
         };
-    };
-    "_admin": {
-        "approvals": {
-            /**
-             * 申請の承認
-             */
-            "title": string;
-            /**
-             * 承認待ち
-             */
-            "pending": string;
-            /**
-             * 承認済み
-             */
-            "approved": string;
-            /**
-             * 却下済み
-             */
-            "rejected": string;
-        };
         /**
          * 不特定多数の利用者を受け入れることはリスクが伴います。トラブルに対処できるよう、確実なモデレーション体制で運営することを推奨します。
          */
@@ -13129,6 +13109,26 @@ export interface Locale extends ILocale {
              * 支援者向け特典もあります！
              */
             "text3": string;
+        };
+    };
+    "_admin": {
+        "approvals": {
+            /**
+             * 申請の承認
+             */
+            "title": string;
+            /**
+             * 承認待ち
+             */
+            "pending": string;
+            /**
+             * 承認済み
+             */
+            "approved": string;
+            /**
+             * 却下済み
+             */
+            "rejected": string;
         };
     };
     "_uploader": {
