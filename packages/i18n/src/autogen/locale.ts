@@ -6959,6 +6959,10 @@ export interface Locale extends ILocale {
              */
             "global": string;
             /**
+             * 相互フォロー状態のアカウントの投稿を見られます。
+             */
+            "mutual": string;
+            /**
              * それぞれのタイムラインは、画面上部でいつでも切り替えられます。
              */
             "description2": string;
@@ -11949,6 +11953,14 @@ export interface Locale extends ILocale {
          * プロキシアカウントの説明を更新
          */
         "updateProxyAccountDescription": string;
+        /**
+         * ユーザー申請を承認
+         */
+        "approveUserApplication": string;
+        /**
+         * ユーザー申請を却下
+         */
+        "rejectUserApplication": string;
     };
     "_fileViewer": {
         /**

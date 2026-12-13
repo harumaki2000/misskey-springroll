@@ -103,6 +103,8 @@ async function setType() {
 			value: 'social', label: i18n.ts._timelines.social,
 		}, {
 			value: 'global', label: i18n.ts._timelines.global,
+		}, {
+		  value: 'mutual', label: i18n.ts._timelines.mutual,
 		}],
 		default: props.column.tl,
 	});
