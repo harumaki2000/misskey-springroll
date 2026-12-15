@@ -681,7 +681,7 @@ function showOtherSettings() {
 				text: i18n.ts.resetAreYouSure,
 			});
 			if (canceled) return;
-			clear();
+			clear({ resetHashtags: true });
 		},
 	}] satisfies MenuItem[];
 
@@ -709,13 +709,17 @@ function removeVisibleUser(user: Misskey.entities.UserLite) {
 	visibleUsers.value = erase(user, visibleUsers.value);
 }
 
-function clear() {
+function clear(options: { resetHashtags?: boolean } = {}) {
 	text.value = '';
 	cw.value = null;
 	files.value = [];
 	poll.value = null;
 	quoteId.value = null;
 	scheduledAt.value = null;
+	if (options.resetHashtags) {
+		hashtags.value = '';
+		withHashtags.value = false;
+	}
 	uploader.reset();
 }
 
@@ -958,6 +962,7 @@ async function post(ev?: MouseEvent) {
 
 		await postAsScheduled();
 		clear();
+		emit('posted');
 		return;
 	}
 
