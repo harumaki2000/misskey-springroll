@@ -27,6 +27,7 @@ export type RenoteMuting = components['schemas']['RenoteMuting'];
 export type Blocking = components['schemas']['Blocking'];
 export type Hashtag = components['schemas']['Hashtag'];
 export type InviteCode = components['schemas']['InviteCode'];
+export type UserApplication = components['schemas']['UserApplication'];
 export type Page = components['schemas']['Page'];
 export type PageBlock = components['schemas']['PageBlock'];
 export type Channel = components['schemas']['Channel'];

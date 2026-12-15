@@ -5041,6 +5041,24 @@ export type components = {
             usedAt: string | null;
             used: boolean;
         };
+        UserApplication: {
+            /**
+             * Format: id
+             * @example xxxxxxxxxx
+             */
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** @example alice */
+            username: string;
+            email: string;
+            reason: string;
+            /** @example pending */
+            state: string;
+            /** Format: date-time */
+            reviewedAt: string | null;
+            reviewedBy: components['schemas']['UserLite'] | null;
+        };
         Page: {
             /**
              * Format: id
