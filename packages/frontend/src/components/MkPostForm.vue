@@ -476,7 +476,9 @@ function togglePoll() {
 }
 
 function addTag(tag: string) {
+	if (textareaEl.value) {
 	insertTextAtCursor(textareaEl.value, ` #${tag} `);
+	}
 }
 
 function focus() {
@@ -503,18 +505,18 @@ function chooseFileFromDrive(ev: MouseEvent) {
 	});
 }
 
-function detachFile(id) {
+function detachFile(id: string) {
 	files.value = files.value.filter(x => x.id !== id);
 }
 
-function updateFileSensitive(file, sensitive) {
+function updateFileSensitive(file: Misskey.entities.DriveFile, sensitive: boolean) {
 	if (props.mock) {
 		emit('fileChangeSensitive', file.id, sensitive);
 	}
 	files.value[files.value.findIndex(x => x.id === file.id)].isSensitive = sensitive;
 }
 
-function updateFileName(file, name) {
+function updateFileName(file: Misskey.entities.DriveFile, name: string) {
 	files.value[files.value.findIndex(x => x.id === file.id)].name = name;
 }
 
@@ -528,7 +530,6 @@ function setVisibility() {
 	const { dispose } = os.popup(defineAsyncComponent(() => import('@/components/MkVisibilityPicker.vue')), {
 		currentVisibility: visibility.value,
 		isSilenced: $i.isSilenced,
-		localOnly: localOnly.value,
 		anchorElement: visibilityButton.value,
 		...(replyTargetNote.value ? { isReplyVisibilitySpecified: replyTargetNote.value.visibility === 'specified' } : {}),
 	}, {
@@ -680,7 +681,7 @@ function showOtherSettings() {
 				text: i18n.ts.resetAreYouSure,
 			});
 			if (canceled) return;
-			clear();
+			clear({ resetHashtags: true });
 		},
 	}] satisfies MenuItem[];
 
@@ -704,17 +705,21 @@ function addVisibleUser() {
 	});
 }
 
-function removeVisibleUser(user) {
+function removeVisibleUser(user: Misskey.entities.UserLite) {
 	visibleUsers.value = erase(user, visibleUsers.value);
 }
 
-function clear() {
+function clear(options: { resetHashtags?: boolean } = {}) {
 	text.value = '';
 	cw.value = null;
 	files.value = [];
 	poll.value = null;
 	quoteId.value = null;
 	scheduledAt.value = null;
+	if (options.resetHashtags) {
+		hashtags.value = '';
+		withHashtags.value = false;
+	}
 	uploader.reset();
 }
 
@@ -772,8 +777,10 @@ async function onPaste(ev: ClipboardEvent) {
 			type: 'info',
 			text: i18n.ts.quoteQuestion,
 		}).then(({ canceled }) => {
-			if (canceled) {
+		  if (canceled) {
+		  if (textareaEl.value) {
 				insertTextAtCursor(textareaEl.value, paste);
+			  }
 				return;
 			}
 
@@ -788,7 +795,9 @@ async function onPaste(ev: ClipboardEvent) {
 			text: i18n.ts.attachAsFileQuestion,
 		}).then(({ canceled }) => {
 			if (canceled) {
+			if (textareaEl.value) {
 				insertTextAtCursor(textareaEl.value, paste);
+				}
 				return;
 			}
 
@@ -799,26 +808,27 @@ async function onPaste(ev: ClipboardEvent) {
 	}
 }
 
-function onDragover(ev) {
-	if (!ev.dataTransfer.items[0]) return;
-	const isFile = ev.dataTransfer.items[0].kind === 'file';
+function onDragover(ev: DragEvent) {
+	const dataTransfer = ev.dataTransfer;
+	if (!dataTransfer || !dataTransfer.items[0]) return;
+	const isFile = dataTransfer.items[0].kind === 'file';
 	if (isFile || checkDragDataType(ev, ['driveFiles'])) {
 		ev.preventDefault();
 		draghover.value = true;
-		switch (ev.dataTransfer.effectAllowed) {
+		switch (dataTransfer.effectAllowed) {
 			case 'all':
 			case 'uninitialized':
 			case 'copy':
 			case 'copyLink':
 			case 'copyMove':
-				ev.dataTransfer.dropEffect = 'copy';
+				dataTransfer.dropEffect = 'copy';
 				break;
 			case 'linkMove':
 			case 'move':
-				ev.dataTransfer.dropEffect = 'move';
+				dataTransfer.dropEffect = 'move';
 				break;
 			default:
-				ev.dataTransfer.dropEffect = 'none';
+				dataTransfer.dropEffect = 'none';
 				break;
 		}
 	}
@@ -952,6 +962,7 @@ async function post(ev?: MouseEvent) {
 
 		await postAsScheduled();
 		clear();
+		emit('posted');
 		return;
 	}
 
@@ -1142,7 +1153,9 @@ function cancel() {
 
 function insertMention() {
 	os.selectUser({ localOnly: localOnly.value, includeSelf: true }).then(user => {
+	if (textareaEl.value) {
 		insertTextAtCursor(textareaEl.value, '@' + Misskey.acct.toString(user) + ' ');
+		}
 	});
 }
 
@@ -1413,7 +1426,7 @@ function showPerUploadItemMenu(item: UploaderItem, ev: MouseEvent) {
 	os.popupMenu(menu, ev.currentTarget ?? ev.target);
 }
 
-function showPerUploadItemMenuViaContextmenu(item: UploaderItem, ev: MouseEvent) {
+function showPerUploadItemMenuViaContextmenu(item: UploaderItem, ev: PointerEvent) {
 	const menu = uploader.getMenu(item);
 	os.contextMenu(menu, ev);
 }
@@ -1495,7 +1508,7 @@ onMounted(() => {
 				cw.value = draft.data.cw;
 				visibility.value = draft.data.visibility;
 				localOnly.value = draft.data.localOnly;
-				files.value = (draft.data.files || []).filter(draftFile => draftFile);
+				files.value = (draft.data.files || []).filter((draftFile: Misskey.entities.DriveFile) => draftFile);
 				if (draft.data.poll) {
 					poll.value = draft.data.poll;
 				}

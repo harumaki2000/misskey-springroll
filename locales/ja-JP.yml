@@ -1322,6 +1322,7 @@ keepOriginalFilenameDescription: "この設定をオフにすると、アップ�
 cannotSelectSensitiveMedia: "センシティブなメディアは選択できません"
 cannotSelectSensitiveMediaDescription: "自分でセンシティブ設定を行っていないのにこのエラーが出ている場合、自動判定によりセンシティブなメディアとされている可能性があります。\nサーバーの規則に照らして不要な場合は、ファイルのセンシティブ設定を解除してもう一度お試しください。"
 noDescription: "説明文はありません"
+driveFileSelectionLimitReached: "一度に選択できるファイルは{max}件までです"
 alwaysConfirmFollow: "フォローの際常に確認する"
 inquiry: "お問い合わせ"
 tryAgain: "もう一度お試しください。"
@@ -1478,6 +1479,7 @@ _imageFrameEditor:
   header: "ヘッダー"
   footer: "フッター"
   borderThickness: "フチの幅"
+  borderRadius: "角丸"
   labelThickness: "ラベルの幅"
   labelScale: "ラベルのスケール"
   centered: "中央揃え"
@@ -1768,6 +1770,7 @@ _initialTutorial:
     local: "このサーバーにいるユーザー全員の投稿を見られます。"
     social: "ホームタイムラインとローカルタイムラインの投稿が両方表示されます。"
     global: "接続している他のすべてのサーバーからの投稿を見られます。"
+    mutual: "相互フォロー状態のアカウントの投稿を見られます。"
     description2: "それぞれのタイムラインは、画面上部でいつでも切り替えられます。"
     description3: "その他にも、リストタイムラインやチャンネルタイムラインなどがあります。詳しくは{link}をご覧ください。"
   _postNote:
@@ -3164,6 +3167,8 @@ _moderationLogTypes:
   deleteGalleryPost: "ギャラリーの投稿を削除"
   deleteChatRoom: "ダイレクトメッセージのグループを削除"
   updateProxyAccountDescription: "プロキシアカウントの説明を更新"
+  approveUserApplication: "ユーザー申請を承認"
+  rejectUserApplication: "ユーザー申請を却下"
 
 _fileViewer:
   title: "ファイルの詳細"
@@ -3471,14 +3476,6 @@ _serverSetupWizard:
     group_description: "信頼できる他の利用者を招待して、複数人で使う"
     open: "オープンサーバー"
     open_description: "不特定多数の利用者を受け入れる運営を行う"
-
-_admin:
-  approvals:
-    title: "申請の承認"
-    pending: "承認待ち"
-    approved: "承認済み"
-    rejected: "却下済み"
-
   openServerAdvice: "不特定多数の利用者を受け入れることはリスクが伴います。トラブルに対処できるよう、確実なモデレーション体制で運営することを推奨します。"
   openServerAntiSpamAdvice: "自サーバーがスパムの踏み台にならないように、reCAPTCHAといったアンチボット機能を有効にするなど、セキュリティについても細心の注意が必要です。"
   howManyUsersDoYouExpect: "どれくらいの人数を想定していますか？"
@@ -3507,6 +3504,13 @@ _admin:
     text1: "Misskeyは有志によって開発されている無料のソフトウェアです。"
     text2: "今後も開発を続けられるように、よろしければぜひカンパをお願いいたします。"
     text3: "支援者向け特典もあります！"
+
+_admin:
+  approvals:
+    title: "申請の承認"
+    pending: "承認待ち"
+    approved: "承認済み"
+    rejected: "却下済み"
 
 _uploader:
   editImage: "画像の編集"
@@ -3581,6 +3585,8 @@ _imageEffector:
     grayscale: "白黒"
     blur: "ぼかし"
     pixelate: "モザイク"
+    vignette: "ビネット"
+    bloom: "ブルーム"
     colorAdjust: "色調補正"
     colorClamp: "色の圧縮"
     colorClampAdvanced: "色の圧縮(高度)"
@@ -3603,6 +3609,7 @@ _imageEffector:
     offset: "位置"
     color: "色"
     opacity: "不透明度"
+    additiveBlend: "加算合成"
     normalize: "正規化"
     amount: "量"
     lightness: "明るさ"

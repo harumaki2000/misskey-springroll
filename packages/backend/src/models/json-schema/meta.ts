@@ -82,7 +82,7 @@ export const packedMetaLiteSchema = {
 			type: 'boolean',
 			optional: false, nullable: false,
 		},
-		requiredApplicationForSignup: {
+		requireApplicationForSignup: {
 			type: 'boolean',
 			optional: false, nullable: false,
 		},

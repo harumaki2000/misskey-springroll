@@ -629,6 +629,8 @@ export const packedMeDetailedOnlySchema = {
 				login: { optional: true, ...notificationRecieveConfig },
 				createToken: { optional: true, ...notificationRecieveConfig },
 				exportCompleted: { optional: true, ...notificationRecieveConfig },
+				unfollow: { optional: true, ...notificationRecieveConfig },
+				blocked: { optional: true, ...notificationRecieveConfig },
 			},
 		},
 		emailNotificationTypes: {

@@ -5302,6 +5302,10 @@ export interface Locale extends ILocale {
      */
     "noDescription": string;
     /**
+     * 一度に選択できるファイルは{max}件までです
+     */
+    "driveFileSelectionLimitReached": ParameterizedString<"max">;
+    /**
      * フォローの際常に確認する
      */
     "alwaysConfirmFollow": string;
@@ -5913,6 +5917,10 @@ export interface Locale extends ILocale {
          * フチの幅
          */
         "borderThickness": string;
+        /**
+         * 角丸
+         */
+        "borderRadius": string;
         /**
          * ラベルの幅
          */
@@ -6958,6 +6966,10 @@ export interface Locale extends ILocale {
              * 接続している他のすべてのサーバーからの投稿を見られます。
              */
             "global": string;
+            /**
+             * 相互フォロー状態のアカウントの投稿を見られます。
+             */
+            "mutual": string;
             /**
              * それぞれのタイムラインは、画面上部でいつでも切り替えられます。
              */
@@ -11949,6 +11961,14 @@ export interface Locale extends ILocale {
          * プロキシアカウントの説明を更新
          */
         "updateProxyAccountDescription": string;
+        /**
+         * ユーザー申請を承認
+         */
+        "approveUserApplication": string;
+        /**
+         * ユーザー申請を却下
+         */
+        "rejectUserApplication": string;
     };
     "_fileViewer": {
         /**
@@ -12990,26 +13010,6 @@ export interface Locale extends ILocale {
              */
             "open_description": string;
         };
-    };
-    "_admin": {
-        "approvals": {
-            /**
-             * 申請の承認
-             */
-            "title": string;
-            /**
-             * 承認待ち
-             */
-            "pending": string;
-            /**
-             * 承認済み
-             */
-            "approved": string;
-            /**
-             * 却下済み
-             */
-            "rejected": string;
-        };
         /**
          * 不特定多数の利用者を受け入れることはリスクが伴います。トラブルに対処できるよう、確実なモデレーション体制で運営することを推奨します。
          */
@@ -13117,6 +13117,26 @@ export interface Locale extends ILocale {
              * 支援者向け特典もあります！
              */
             "text3": string;
+        };
+    };
+    "_admin": {
+        "approvals": {
+            /**
+             * 申請の承認
+             */
+            "title": string;
+            /**
+             * 承認待ち
+             */
+            "pending": string;
+            /**
+             * 承認済み
+             */
+            "approved": string;
+            /**
+             * 却下済み
+             */
+            "rejected": string;
         };
     };
     "_uploader": {
@@ -13372,6 +13392,14 @@ export interface Locale extends ILocale {
              */
             "pixelate": string;
             /**
+             * ビネット
+             */
+            "vignette": string;
+            /**
+             * ブルーム
+             */
+            "bloom": string;
+            /**
              * 色調補正
              */
             "colorAdjust": string;
@@ -13453,6 +13481,10 @@ export interface Locale extends ILocale {
              * 不透明度
              */
             "opacity": string;
+            /**
+             * 加算合成
+             */
+            "additiveBlend": string;
             /**
              * 正規化
              */

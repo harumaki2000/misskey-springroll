@@ -33,7 +33,7 @@ export class UserApplicationEntityService {
 	): Promise<Packed<'UserApplication'>> {
 		const target = typeof src === 'object' ? src : await this.userApplicationsRepository.findOneOrFail({
 			where: { id: src },
-			relations: ['reviewedBy'],
+			relations: { reviewedBy: true },
 		});
 
 		return await awaitAll({

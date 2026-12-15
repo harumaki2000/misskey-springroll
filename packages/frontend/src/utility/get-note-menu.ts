@@ -680,7 +680,7 @@ export function getRenoteMenu(props: {
 				triggerRenoteRipple();
 				postRenote({
 					renoteId: appearNote.id,
-					channelId: appearNote.channelId,
+					channelId: appearNote.channelId ?? undefined,
 				}, i18n.ts.renoted);
 			},
 		}, {
@@ -690,7 +690,7 @@ export function getRenoteMenu(props: {
 				triggerRenoteRipple();
 				await unrenoteAndRenote({
 					renoteId: appearNote.id,
-					channelId: appearNote.channelId,
+					channelId: appearNote.channelId ?? undefined,
 				}, i18n.ts.renoted);
 			},
 		}, {

@@ -57,6 +57,7 @@ export class PostScheduledNoteProcessorService {
 				visibility: draft.visibility,
 				visibleUserIds: draft.visibleUserIds,
 				channelId: draft.channelId,
+				expiresAt: null,
 			});
 
 			// await不要

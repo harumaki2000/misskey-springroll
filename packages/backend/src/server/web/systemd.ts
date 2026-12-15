@@ -2,6 +2,7 @@
  * SPDX-FileCopyrightText: yume/yumechi-no-kun
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+/// <reference lib="dom" />
 
 export class Systemd {
 	private tty_dom: HTMLDivElement;
