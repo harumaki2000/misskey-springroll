@@ -1,6 +1,6 @@
 {
 	"name": "misskey",
-	"version": "2026.11.1-springroll-v2.14.1",
+	"version": "2026.11.1-springroll-v3.0.0",
 	"codename": "nasubi",
 	"repository": {
 		"type": "git",
