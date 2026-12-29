@@ -1,3 +1,10 @@
+## v3.0.1
+
+### Server
+- fix: 相互フォロータイムラインで、限定ノートが引用・返信経由で漏れる問題を修正
+- fix: Dockerイメージに`.git`や秘密ファイルが含まれないように修正
+- fix: storybookワークフローの`pull_request_target`トリガーを削除
+
 ## v2.14.1
 
 ### Client
