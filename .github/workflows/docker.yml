@@ -31,7 +31,6 @@ env:
 
 jobs:
   prepare:
-    if: github.repository == 'misskey-dev/misskey'
     runs-on: ubuntu-latest
     outputs:
       release: ${{ steps.plan.outputs.release }}
