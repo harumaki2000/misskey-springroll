@@ -7,6 +7,7 @@ import { Inject, Injectable, Scope } from '@nestjs/common';
 import { REQUEST } from '@nestjs/core';
 import type { Packed } from '@/misc/json-schema.js';
 import { NoteEntityService } from '@/core/entities/NoteEntityService.js';
+import { NoteStreamingHidingService } from '../NoteStreamingHidingService.js';
 import { bindThis } from '@/decorators.js';
 import { isQuotePacked, isRenotePacked } from '@/misc/is-renote.js';
 import type { JsonObject } from '@/misc/json-value.js';
@@ -31,6 +32,7 @@ export class MutualTimelineChannel extends Channel {
 		request: ChannelRequest,
 
 		private noteEntityService: NoteEntityService,
+		private noteStreamingHidingService: NoteStreamingHidingService,
 		private cacheService: CacheService,
 		private userFollowingService: UserFollowingService,
 	) {
@@ -69,19 +71,8 @@ export class MutualTimelineChannel extends Channel {
 
 		const isMe = this.user!.id === note.userId;
 		if (!isMe && !this.isMutualFollow(note.userId)) return;
-
-		if (note.visibility === 'followers') {
-			if (!isMe && !this.isMutualFollow(note.userId)) return;
-		} else if (note.visibility === 'specified') {
-			if (!isMe && !note.visibleUserIds!.includes(this.user!.id)) return;
-		} else if (note.visibility !== 'public' && note.visibility !== 'home') {
-			return;
-		}
-
+		if (!this.isNoteVisibleForMe(note)) return;
 		if (note.channelId != null) return;
-		if (note.user.requireSigninToViewContents && this.user == null) return;
-		if (note.renote && note.renote.user.requireSigninToViewContents && this.user == null) return;
-		if (note.reply && note.reply.user.requireSigninToViewContents && this.user == null) return;
 		if (note.reply && !this.withReplies) {
 			const reply = note.reply;
 			const isMutualWithReplies = this.isMutualFollow(note.userId) &&
@@ -104,12 +95,11 @@ export class MutualTimelineChannel extends Channel {
 
 		if (this.isNoteMutedOrBlocked(note)) return;
 
-		if (isRenotePacked(note) && !isQuotePacked(note) && note.renote && Object.keys(note.renote.reactions).length > 0) {
-			const myRenoteReaction = await this.noteEntityService.populateMyReaction(note.renote, this.user!.id);
-			note.renote.myReaction = myRenoteReaction;
-		}
+	  const filtered = await this.noteStreamingHidingService.filter(note, this.user?.id ?? null);
+	  if (!filtered) return;
+		note = filtered;
 
-		this.send('note', note);
+		this.send('note', await this.noteEntityService.withMyRenoteReaction(note, this.user?.id ?? null));
 	}
 
 	@bindThis
