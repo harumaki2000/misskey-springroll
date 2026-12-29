@@ -1,3 +1,32 @@
+## v3.0.1
+
+### Server
+- fix: 相互フォロータイムラインで、限定ノートが引用・返信経由で漏れる問題を修正
+- fix: Dockerイメージに`.git`や秘密ファイルが含まれないように修正
+- fix: storybookワークフローの`pull_request_target`トリガーを削除
+
+## v3.0.0
+
+### General
+- 型エラーとlintを全面的に解消し、テストが通る状態に復旧
+
+### Client
+- Fix: 相互フォロータイムラインの表示・型定義の不足を修正
+- Fix: 投稿フォーム（MkPostForm）の型エラーを修正
+- Fix: ノートメニュー、天気予報ウィジェットの型エラーを修正
+- Fix: サーバーセットアップウィザードの日本語ロケールのインデント崩れを修正
+- Fix: Service Workerの通知まわりの型エラーを修正
+- Fix: unfollow / blocked通知の受信設定を追加
+
+### Server
+- Fix: app通知のフィールドがblocked側に置かれていたのを修正
+- Fix: ユーザーWebhookにblockedイベントを追加
+- Fix: 期限切れノート・予約投稿まわりの型エラーを修正
+- Fix: 登録申請（UserApplication）のpackedスキーマを追加
+- Fix: requireApplicationForSignupのプロパティ名の誤りを修正
+- Fix: スキーマドリフト解消のマイグレーションを追加
+- Fix: systemd.tsにDOM lib参照を追加
+
 ## v2.14.1
 
 ### Client
