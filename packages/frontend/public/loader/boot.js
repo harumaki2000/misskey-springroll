@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/* global CLIENT_ENTRY, CLIENT_MODULE_PRELOADS, LANGS, window, document, navigator, localStorage, URL, URLSearchParams, console */
+
 'use strict';
 
 class Systemd {
@@ -216,8 +218,20 @@ class Systemd {
 	//#endregion
 
 	//#region Script
+	const scriptUrl = file => `/vite/${file.replace(/^scripts\//, lang + '/')}`;
+
+	// 言語が確定次第、DOMContentLoaded を待つ間に起動に必要なモジュールを取得しておく
+	if (CLIENT_ENTRY) {
+		for (const file of [CLIENT_ENTRY, ...CLIENT_MODULE_PRELOADS]) {
+			const link = document.createElement('link');
+			link.rel = 'modulepreload';
+			link.href = scriptUrl(file);
+			document.head.appendChild(link);
+		}
+	}
+
 	async function importAppScript() {
-		await systemd.start('Load App Script', import(CLIENT_ENTRY ? `/vite/${CLIENT_ENTRY.replace('scripts', lang)}` : '/vite/src/_boot_.ts'))
+		await import(CLIENT_ENTRY ? scriptUrl(CLIENT_ENTRY) : '/vite/src/_boot_.ts')
 			.catch(async e => {
 				console.error(e);
 				renderError('APP_IMPORT', e);
