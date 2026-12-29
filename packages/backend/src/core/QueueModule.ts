@@ -19,9 +19,6 @@ import {
 	SystemWebhookDeliverJobData,
 	PostScheduledNoteJobData,
 } from '../queue/types.js';
-import { QueueService } from './QueueService.js';
-import { LoggerService } from './LoggerService.js';
-import { LoggerModule } from './LoggerModule.js';
 import type { Provider } from '@nestjs/common';
 
 export type SystemQueue = Bull.Queue<Record<string, unknown>>;
@@ -60,18 +57,11 @@ const queueProviders: Provider[] = Object.values(QUEUE).map(queueName => {
 });
 
 @Module({
-	imports: [
-		LoggerModule,
-	],
 	providers: [
 		$redisForQueueProducers, ...queueProviders,
-		QueueService,
-		LoggerService,
 	],
 	exports: [
 		...queueProviders,
-		QueueService,
-		LoggerService,
 	],
 })
 export class QueueModule implements OnApplicationShutdown {
