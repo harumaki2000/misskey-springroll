@@ -38,7 +38,7 @@ export class UserApplicationService {
 	public async create(data: {
 		username: string;
 		passwordHash: string;
-		email: string;
+		email: string | null;
 		reason: string | null;
 	}): Promise<MiUserApplication> {
 		return await this.userApplicationsRepository.insertOne({
@@ -68,10 +68,12 @@ export class UserApplicationService {
 			passwordHash: application.passwordHash,
 		});
 
-		await this.userProfilesRepository.update({ userId: account.id }, {
-			email: application.email,
-			emailVerified: true,
-		});
+		if (application.email) {
+			await this.userProfilesRepository.update({ userId: account.id }, {
+				email: application.email,
+				emailVerified: true,
+			});
+		}
 
 		// 申請情報を更新
 		await this.userApplicationsRepository.update(application.id, {
@@ -88,8 +90,8 @@ export class UserApplicationService {
 		const textContent = `${account.username}\n\n${instanceName}への登録申請が承認されました。\n以下のURLからログインしてください。\n\n${this.config.url}`;
 		const htmlContent = textContent.replace(/\n/g, '<br>');
 
-		// 承認メールを送信
-		await this.emailService.sendEmail(
+		// 承認メールを送信（メールがある場合だけ）
+		if (application.email) await this.emailService.sendEmail(
 			application.email,
 			subject,
 			htmlContent,

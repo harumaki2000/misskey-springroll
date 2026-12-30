@@ -5042,7 +5042,7 @@ export type components = {
             createdAt: string;
             /** @example alice */
             username: string;
-            email: string;
+            email: string | null;
             reason: string;
             /** @example pending */
             state: string;

@@ -23,7 +23,7 @@ export const meta = {
 				id: { type: 'string' },
 				createdAt: { type: 'string', format: 'date-time' },
 				username: { type: 'string' },
-				email: { type: 'string' },
+				email: { type: 'string', nullable: true },
 				reason: { type: 'string', nullable: true },
 				state: { type: 'string' },
 				reviewedAt: { type: 'string', format: 'date-time', nullable: true },

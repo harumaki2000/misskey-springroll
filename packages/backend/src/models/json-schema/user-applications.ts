@@ -24,7 +24,7 @@ export const packedUserApplicationSchema = {
 		},
 		email: {
 			type: 'string',
-			optional: false, nullable: false,
+			optional: false, nullable: true,
 		},
 		reason: {
 			type: 'string',

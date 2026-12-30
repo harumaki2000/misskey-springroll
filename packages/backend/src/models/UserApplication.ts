@@ -23,8 +23,9 @@ export class MiUserApplication {
 
 	@Column('varchar', {
 		length: 128,
+		nullable: true,
 	})
-	public email: string;
+	public email: string | null;
 
 	@Column('varchar', {
 		length: 128,

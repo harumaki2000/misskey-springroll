@@ -9,7 +9,7 @@ export type UserApplication = {
 	id: string;
 	createdAt: string;
 	username: string;
-	email: string;
+	email: string | null;
 	reason: string | null;
 	state: 'pending' | 'approved' | 'rejected';
 	reviewedAt: string | null;
