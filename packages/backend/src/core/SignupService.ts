@@ -55,8 +55,12 @@ export class SignupService {
 		passwordHash?: MiUserProfile['password'] | null;
 		host?: string | null;
 		ignorePreservedUsernames?: boolean;
+		approved?: boolean;
+		signupReason?: string | null;
 	}) {
 		const { username, password, passwordHash, host } = opts;
+		const isFirstUser = this.meta.rootUserId == null;
+		const approved = isFirstUser || (opts.approved ?? !this.meta.requireApplicationForSignup);
 		let hash = passwordHash;
 
 		// Validate username
@@ -142,6 +146,9 @@ export class SignupService {
 				username: username,
 				usernameLower: username.toLowerCase(),
 				host: this.utilityService.toPunyNullable(host),
+				approved,
+				isExplorable: approved,
+				signupReason: opts.signupReason?.trim() || null,
 				token: secret,
 			}));
 
@@ -164,7 +171,9 @@ export class SignupService {
 		});
 
 		this.usersChart.update(account, true);
-		this.userService.notifySystemWebhook(account, 'userCreated');
+		if (approved) {
+			this.userService.notifySystemWebhook(account, 'userCreated');
+		}
 
 		if (this.meta.rootUserId == null) {
 			await this.metaService.update({ rootUserId: account.id });

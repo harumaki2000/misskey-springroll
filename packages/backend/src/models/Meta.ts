@@ -194,6 +194,11 @@ export class MiMeta {
 	})
 	public requireApplicationForSignup: boolean;
 
+	@Column('boolean', {
+		default: true,
+	})
+	public requireApplicationReason: boolean;
+
 	@Column('simple-array', {
 		default: '',
 	})

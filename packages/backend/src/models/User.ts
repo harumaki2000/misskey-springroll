@@ -164,6 +164,20 @@ export class MiUser {
 	})
 	public score: number;
 
+	@Index()
+	@Column('boolean', {
+		default: true,
+		comment: 'Whether the User is approved (springroll registration approval).',
+	})
+	public approved: boolean;
+
+	@Column('varchar', {
+		length: 1000,
+		nullable: true,
+		comment: 'Reason given at signup when registration approval is required (springroll).',
+	})
+	public signupReason: string | null;
+
 	@Column('boolean', {
 		default: false,
 		comment: 'Whether the User is suspended.',

@@ -2265,7 +2265,6 @@ declare namespace entities {
         Blocking,
         Hashtag,
         InviteCode,
-        UserApplication,
         Page,
         PageBlock,
         Channel,
@@ -3612,9 +3611,6 @@ function toString_2(acct: Acct): string;
 
 // @public (undocumented)
 type User = components['schemas']['User'];
-
-// @public (undocumented)
-type UserApplication = components['schemas']['UserApplication'];
 
 // @public (undocumented)
 type UserDetailed = components['schemas']['UserDetailed'];

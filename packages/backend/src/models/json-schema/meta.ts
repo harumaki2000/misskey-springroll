@@ -86,6 +86,10 @@ export const packedMetaLiteSchema = {
 			type: 'boolean',
 			optional: false, nullable: false,
 		},
+		requireApplicationReason: {
+			type: 'boolean',
+			optional: false, nullable: false,
+		},
 		enableHcaptcha: {
 			type: 'boolean',
 			optional: false, nullable: false,
@@ -333,6 +337,10 @@ export const packedMetaDetailedOnlySchema = {
 					optional: false, nullable: false,
 				},
 				requireApplicationForSignup: {
+					type: 'boolean',
+					optional: false, nullable: false,
+				},
+				requireApplicationReason: {
 					type: 'boolean',
 					optional: false, nullable: false,
 				},

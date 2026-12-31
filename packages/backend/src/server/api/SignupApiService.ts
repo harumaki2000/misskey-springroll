@@ -7,7 +7,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import bcrypt from 'bcryptjs';
 import { IsNull, LessThanOrEqual } from 'typeorm';
 import { DI } from '@/di-symbols.js';
-import type { RegistrationTicketsRepository, UsedUsernamesRepository, UserPendingsRepository, UserProfilesRepository, UsersRepository, UserApplicationsRepository, MiRegistrationTicket, MiMeta } from '@/models/_.js';
+import type { RegistrationTicketsRepository, UsedUsernamesRepository, UserPendingsRepository, UserProfilesRepository, UsersRepository, MiRegistrationTicket, MiMeta } from '@/models/_.js';
 import type { Config } from '@/config.js';
 import { CaptchaService } from '@/core/CaptchaService.js';
 import { IdService } from '@/core/IdService.js';
@@ -47,9 +47,6 @@ export class SignupApiService {
 
 		@Inject(DI.registrationTicketsRepository)
 		private registrationTicketsRepository: RegistrationTicketsRepository,
-
-		@Inject(DI.userApplicationsRepository)
-		private userApplicationsRepository: UserApplicationsRepository,
 
 		private userEntityService: UserEntityService,
 		private idService: IdService,
@@ -118,6 +115,14 @@ export class SignupApiService {
 			if (!res.available) throw new FastifyReplyError(400, 'EMAIL_TAKEN');
 		}
 
+		const trimmedReason = typeof reason === 'string' ? reason.trim() : '';
+		if (trimmedReason.length > 1000) {
+			throw new FastifyReplyError(400, 'REASON_TOO_LONG');
+		}
+		if (emailAddress && emailAddress.length > 128) {
+			throw new FastifyReplyError(400, 'EMAIL_TOO_LONG');
+		}
+
 		let ticket: MiRegistrationTicket | null = null;
 		// テスト時はこの機構は障害となるため無効にする
 		if (process.env.NODE_ENV !== 'test' && (this.meta.disableRegistration || (this.meta.requireApplicationForSignup && invitationCode))) {
@@ -160,26 +165,23 @@ export class SignupApiService {
 		const salt = await bcrypt.genSalt(8);
 		const passwordHash = await bcrypt.hash(password, salt);
 
-		if (this.meta.requireApplicationForSignup && !ticket) {
-			if (!reason || reason.trim() === '') {
-				throw new FastifyReplyError(400, 'REASON_REQUIRED');
+		const requireApproval = this.meta.requireApplicationForSignup && !ticket;
+		if (requireApproval && this.meta.requireApplicationReason && trimmedReason === '') {
+			throw new FastifyReplyError(400, 'REASON_REQUIRED');
+		}
+
+		if (requireApproval && !this.meta.emailRequiredForSignup) {
+			// アカウント先行方式: 承認待ちアカウントを作成し、ログイン/APIは承認まで止める。
+			// usernameはこの時点で予約されるため、同じusernameでの重複申請はできない。
+			try {
+				await this.signupService.signup({
+					username, password, host,
+					approved: false,
+					signupReason: trimmedReason || null,
+				});
+			} catch (err) {
+				throw new FastifyReplyError(400, typeof err === 'string' ? err : (err as Error).toString());
 			}
-
-			await this.userApplicationsRepository.insertOne({
-				id: this.idService.gen(),
-				username,
-				email: emailAddress || null,
-				passwordHash,
-				reason: reason,
-			});
-
-			const subject = `[${this.config.url}] 登録申請を受け付けました`;
-			const textContent = `${username}\n\n[${this.config.url}] への登録申請を受け付けました。\n管理者の承認が完了するまで、今しばらくお待ちください。`;
-			const htmlContent = textContent.replace(/\n/g, '<br>');
-			if (emailAddress) {
-				this.emailService.sendEmail(emailAddress, subject, htmlContent, textContent);
-			}
-
 			reply.code(204);
 			return;
 		} else if (this.meta.emailRequiredForSignup) {
@@ -196,6 +198,8 @@ export class SignupApiService {
 					email: emailAddress!,
 					username,
 					password: passwordHash,
+					signupReason: requireApproval ? (trimmedReason || null) : null,
+					requireApproval,
 				});
 				const link = `${this.config.url}/signup-complete/${code}`;
 				this.emailService.sendEmail(emailAddress!, 'Signup',
@@ -222,6 +226,7 @@ export class SignupApiService {
 			try {
 				const { account, secret } = await this.signupService.signup({
 					username, password, host,
+					approved: true,
 				});
 
 				if (ticket) {
@@ -340,6 +345,8 @@ export class SignupApiService {
 			const { account } = await this.signupService.signup({
 				username: pendingUser.username,
 				passwordHash: pendingUser.password,
+				approved: !pendingUser.requireApproval,
+				signupReason: pendingUser.signupReason,
 			});
 
 			this.userPendingsRepository.delete({
@@ -361,6 +368,12 @@ export class SignupApiService {
 					usedById: account.id,
 					pendingUserId: null,
 				});
+			}
+
+			if (pendingUser.requireApproval) {
+				// メール確認は完了しているが、承認が終わるまではログインさせない
+				reply.code(204);
+				return;
 			}
 
 			return this.signinService.signin(request, reply, account as MiLocalUser);

@@ -4013,6 +4013,32 @@ export interface Locale extends ILocale {
      */
     "thereIsUnresolvedAbuseReportWarning": string;
     /**
+     * 承認待ちの登録申請があります。
+     */
+    "pendingUserApprovalsWarning": string;
+    /**
+     * 申請理由を必須にする
+     */
+    "requireApplicationReason": string;
+    /**
+     * 登録モード
+     */
+    "registrationMode": string;
+    "_registrationMode": {
+        /**
+         * オープン登録
+         */
+        "open": string;
+        /**
+         * 承認申請制
+         */
+        "approval": string;
+        /**
+         * 招待制
+         */
+        "invite": string;
+    };
+    /**
      * 推奨
      */
     "recommended": string;

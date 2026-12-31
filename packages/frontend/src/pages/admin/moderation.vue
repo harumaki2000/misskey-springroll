@@ -8,14 +8,13 @@ SPDX-License-Identifier: AGPL-3.0-only
 	<div class="_spacer" style="--MI_SPACER-w: 700px; --MI_SPACER-min: 16px; --MI_SPACER-max: 32px;">
 		<SearchMarker path="/admin/moderation" :label="i18n.ts.moderation" :keywords="['moderation']" icon="ti ti-shield" :inlining="['serverRules']">
 			<div class="_gaps_m">
-				<SearchMarker :keywords="['open', 'registration']">
-					<MkSwitch :modelValue="enableRegistration" @update:modelValue="onChange_enableRegistration">
-						<template #label><SearchLabel>{{ i18n.ts._serverSettings.openRegistration }}</SearchLabel></template>
+				<SearchMarker :keywords="['open', 'registration', 'approval', 'invite']">
+					<MkSelect v-model="registrationMode" :items="registrationModeDef" @update:modelValue="onChange_registrationMode">
+						<template #label><SearchLabel>{{ i18n.ts.registrationMode }}</SearchLabel></template>
 						<template #caption>
-							<div><SearchText>{{ i18n.ts._serverSettings.thisSettingWillAutomaticallyOffWhenModeratorsInactive }}</SearchText></div>
-							<div><i class="ti ti-alert-triangle" style="color: var(--MI_THEME-warn);"></i> <SearchText>{{ i18n.ts._serverSettings.openRegistrationWarning }}</SearchText></div>
+							<div>{{ i18n.ts.requireApplicationForSignupDescription }}</div>
 						</template>
-					</MkSwitch>
+					</MkSelect>
 				</SearchMarker>
 
 				<SearchMarker :keywords="['email', 'required', 'signup']">
@@ -24,12 +23,8 @@ SPDX-License-Identifier: AGPL-3.0-only
 					</MkSwitch>
 				</SearchMarker>
 
-				<MkSwitch v-model="requireApplicationForSignup" @change="onChange_requireApplicationForSignup">
-					<template #label>{{ i18n.ts.requireApplicationForSignup }}</template>
-					<template #caption>
-						<div>{{ i18n.ts.requireApplicationForSignupDescription }}</div>
-						<div><i class="ti ti-alert-triangle" style="color: var(--MI_THEME-warn);"></i> {{ i18n.ts.requireApplicationForSignupWarning }}</div>
-					</template>
+				<MkSwitch v-if="registrationMode === 'approval'" v-model="requireApplicationReason" @change="onChange_requireApplicationReason">
+					<template #label>{{ i18n.ts.requireApplicationReason }}</template>
 				</MkSwitch>
 
 				<SearchMarker :keywords="['ugc', 'content', 'visibility', 'visitor', 'guest']">
@@ -180,8 +175,18 @@ import MkFolder from '@/components/MkFolder.vue';
 import MkSelect from '@/components/MkSelect.vue';
 
 const meta = await misskeyApi('admin/meta');
-const requireApplicationForSignup = ref(meta.requireApplicationForSignup);
-const enableRegistration = ref(!meta.disableRegistration);
+const requireApplicationReason = ref(meta.requireApplicationReason);
+const {
+	model: registrationMode,
+	def: registrationModeDef,
+} = useMkSelect({
+	items: [
+		{ label: i18n.ts._registrationMode.open, value: 'open' },
+		{ label: i18n.ts._registrationMode.approval, value: 'approval' },
+		{ label: i18n.ts._registrationMode.invite, value: 'invite' },
+	],
+	initialValue: meta.disableRegistration ? 'invite' : meta.requireApplicationForSignup ? 'approval' : 'open',
+});
 const emailRequiredForSignup = ref(meta.emailRequiredForSignup);
 const {
 	model: ugcVisibilityForVisitor,
@@ -203,8 +208,8 @@ const blockedHosts = ref(meta.blockedHosts.join('\n'));
 const silencedHosts = ref(meta.silencedHosts?.join('\n') ?? '');
 const mediaSilencedHosts = ref(meta.mediaSilencedHosts.join('\n'));
 
-async function onChange_enableRegistration(value: boolean) {
-	if (value) {
+async function onChange_registrationMode(value: string) {
+	if (value === 'open') {
 		const { canceled } = await os.confirm({
 			type: 'warning',
 			text: i18n.ts.acknowledgeNotesAndEnable,
@@ -212,10 +217,9 @@ async function onChange_enableRegistration(value: boolean) {
 		if (canceled) return;
 	}
 
-	enableRegistration.value = value;
-
 	os.apiWithDialog('admin/update-meta', {
-		disableRegistration: !value,
+		disableRegistration: value === 'invite',
+		requireApplicationForSignup: value === 'approval',
 	}).then(() => {
 		fetchInstance(true);
 	});
@@ -229,9 +233,9 @@ function onChange_emailRequiredForSignup(value: boolean) {
 	});
 }
 
-function onChange_requireApplicationForSignup(value: boolean) {
+function onChange_requireApplicationReason(value: boolean) {
 	os.apiWithDialog('admin/update-meta', {
-		requireApplicationForSignup: value,
+		requireApplicationReason: value,
 	}).then(() => {
 		fetchInstance(true);
 	});

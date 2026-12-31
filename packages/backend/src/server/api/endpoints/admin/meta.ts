@@ -38,6 +38,10 @@ export const meta = {
 				type: 'boolean',
 				optional: false, nullable: false,
 			},
+			requireApplicationReason: {
+				type: 'boolean',
+				optional: false, nullable: false,
+			},
 			enableHcaptcha: {
 				type: 'boolean',
 				optional: false, nullable: false,
@@ -667,6 +671,7 @@ export default class extends Endpoint<typeof meta, typeof paramDef> { // eslint-
 				disableRegistration: instance.disableRegistration,
 				emailRequiredForSignup: instance.emailRequiredForSignup,
 				requireApplicationForSignup: instance.requireApplicationForSignup,
+			requireApplicationReason: instance.requireApplicationReason,
 				enableHcaptcha: instance.enableHcaptcha,
 				hcaptchaSiteKey: instance.hcaptchaSiteKey,
 				enableMcaptcha: instance.enableMcaptcha,

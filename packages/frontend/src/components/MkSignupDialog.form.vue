@@ -50,7 +50,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 					<span v-if="passwordRetypeState == 'not-match'" style="color: var(--MI_THEME-error)"><i class="ti ti-alert-triangle ti-fw"></i> {{ i18n.ts.passwordNotMatched }}</span>
 				</template>
 			</MkInput>
-			<MkTextarea v-if="instance.requireApplicationForSignup && invitationCode === ''" v-model="reason" :placeholder="i18n.ts.reason" required/>
+			<MkTextarea v-if="instance.requireApplicationForSignup && invitationCode === ''" v-model="reason" :placeholder="i18n.ts.reason" :required="instance.requireApplicationReason"/>
 			<MkCaptcha v-if="instance.enableHcaptcha" ref="hcaptcha" v-model="hCaptchaResponse" :class="$style.captcha" provider="hcaptcha" :sitekey="instance.hcaptchaSiteKey"/>
 			<MkCaptcha v-if="instance.enableMcaptcha" ref="mcaptcha" v-model="mCaptchaResponse" :class="$style.captcha" provider="mcaptcha" :sitekey="instance.mcaptchaSiteKey" :instanceUrl="instance.mcaptchaInstanceUrl"/>
 			<MkCaptcha v-if="instance.enableRecaptcha" ref="recaptcha" v-model="reCaptchaResponse" :class="$style.captcha" provider="recaptcha" :sitekey="instance.recaptchaSiteKey"/>
@@ -136,7 +136,7 @@ const shouldDisableSubmitting = computed((): boolean => {
 		(instance.enableTestcaptcha && !testcaptchaResponse.value) ||
 		(instance.emailRequiredForSignup && email.value === '') ||
 		instance.disableRegistration && invitationCode.value === '' ||
-		(instance.requireApplicationForSignup && invitationCode.value === '' && reason.value.trim() === '') ||
+		(instance.requireApplicationForSignup && instance.requireApplicationReason && invitationCode.value === '' && reason.value.trim() === '') ||
 		(usernameState.value !== 'ok') ||
 		(passwordRetypeState.value !== 'match');
 });

@@ -43,6 +43,8 @@ function generateDummyUser(override?: Partial<MiUser>): MiUser {
 		bannerBlurhash: null,
 		avatarDecorations: [],
 		tags: [],
+		approved: true,
+		signupReason: null,
 		isSuspended: false,
 		isLocked: false,
 		isBot: false,

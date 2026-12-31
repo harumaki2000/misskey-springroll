@@ -4,10 +4,11 @@
  */
 
 import { Inject, Injectable } from '@nestjs/common';
+import { IsNull } from 'typeorm';
 import { Endpoint } from '@/server/api/endpoint-base.js';
 import { DI } from '@/di-symbols.js';
-import type { UserApplicationsRepository } from '@/models/_.js';
-import { UserApplicationEntityService } from '@/core/entities/UserApplicationEntityService.js';
+import type { UserProfilesRepository, UsersRepository } from '@/models/_.js';
+import { IdService } from '@/core/IdService.js';
 
 export const meta = {
 	tags: ['admin'],
@@ -47,34 +48,49 @@ export const paramDef = {
 @Injectable()
 export default class extends Endpoint<typeof meta, typeof paramDef> {
 	constructor(
-		@Inject(DI.userApplicationsRepository)
-		private userApplicationsRepository: UserApplicationsRepository,
-		private userApplicationEntityService: UserApplicationEntityService,
+		@Inject(DI.usersRepository)
+		private usersRepository: UsersRepository,
+
+		@Inject(DI.userProfilesRepository)
+		private userProfilesRepository: UserProfilesRepository,
+
+		private idService: IdService,
 	) {
 		super(meta, paramDef, async (ps, me) => {
-			const query = this.userApplicationsRepository.createQueryBuilder('app')
-				.leftJoinAndSelect('app.reviewedBy', 'reviewedBy');
-
-			if (ps.state !== 'all') {
-				query.andWhere('app.state = :state', { state: ps.state });
+			// アカウント先行方式では、承認待ち = approved=false のローカルユーザー。
+			// 承認済み・却下済みの一覧は持たないため、pending以外は空を返す。
+			if (ps.state !== 'pending' && ps.state !== 'all') {
+				return [];
 			}
 
-			switch (ps.sort) {
-				case '+createdAt':
-					query.orderBy('app.createdAt', 'ASC');
-					break;
-				case '-createdAt':
-				default:
-					query.orderBy('app.createdAt', 'DESC');
-					break;
-			}
+			const users = await this.usersRepository.find({
+				where: {
+					approved: false,
+					host: IsNull(),
+					isDeleted: false,
+				},
+				order: {
+					id: ps.sort === '+createdAt' ? 'ASC' : 'DESC',
+				},
+				take: ps.limit,
+				skip: ps.offset,
+			});
 
-			query.limit(ps.limit);
-			query.offset(ps.offset);
+			const profiles = users.length > 0
+				? await this.userProfilesRepository.findBy(users.map(u => ({ userId: u.id })))
+				: [];
+			const emailByUserId = new Map(profiles.map(p => [p.userId, p.email]));
 
-			const applications = await query.getMany();
-
-			return this.userApplicationEntityService.packMany(applications, me);
+			return users.map(user => ({
+				id: user.id,
+				createdAt: this.idService.parse(user.id).date.toISOString(),
+				username: user.username,
+				email: emailByUserId.get(user.id) ?? null,
+				reason: user.signupReason,
+				state: 'pending',
+				reviewedAt: null,
+				reviewedBy: null,
+			}));
 		});
 	}
 }

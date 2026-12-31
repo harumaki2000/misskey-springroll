@@ -3,10 +3,15 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
+import { IsNull } from 'typeorm';
 import { Endpoint } from '@/server/api/endpoint-base.js';
+import { DI } from '@/di-symbols.js';
+import type { UserProfilesRepository, UsersRepository } from '@/models/_.js';
 import { ModerationLogService } from '@/core/ModerationLogService.js';
-import { UserApplicationService } from '@/core/UserApplicationService.js';
+import { EmailService } from '@/core/email/EmailService.js';
+import { UserService } from '@/core/UserService.js';
+import { ApiError } from '@/server/api/error.js';
 import type { MiUser } from '@/models/User.js';
 
 export const meta = {
@@ -33,7 +38,7 @@ export const meta = {
 export const paramDef = {
 	type: 'object',
 	properties: {
-		applicationId: { type: 'string' },
+		applicationId: { type: 'string', format: 'misskey:id' },
 	},
 	required: ['applicationId'],
 } as const;
@@ -41,13 +46,44 @@ export const paramDef = {
 @Injectable()
 export default class extends Endpoint<typeof meta, typeof paramDef> {
 	constructor(
+		@Inject(DI.usersRepository)
+		private usersRepository: UsersRepository,
+
+		@Inject(DI.userProfilesRepository)
+		private userProfilesRepository: UserProfilesRepository,
+
 		private moderationLogService: ModerationLogService,
-		private userApplicationService: UserApplicationService,
+		private emailService: EmailService,
+		private userService: UserService,
 	) {
 		super(meta, paramDef, async (ps, me: MiUser) => {
-			const account = await this.userApplicationService.approve(ps.applicationId, me);
+			const user = await this.usersRepository.findOneBy({
+				id: ps.applicationId,
+				host: IsNull(),
+			});
+			if (user == null || user.isDeleted) {
+				throw new ApiError(meta.errors.notFound);
+			}
 
-			this.moderationLogService.log(me, 'approveUserApplication', { applicationId: ps.applicationId, userId: account.id });
+			// approved=false を条件にした原子的な更新で、却下との競合を防ぐ
+			const result = await this.usersRepository.update(
+				{ id: user.id, approved: false, isDeleted: false },
+				{ approved: true, isExplorable: true },
+			);
+			if (result.affected === 0) {
+				throw new ApiError(meta.errors.notPending);
+			}
+
+			this.moderationLogService.log(me, 'approveUserApplication', { applicationId: user.id, userId: user.id });
+			this.userService.notifySystemWebhook(user, 'userCreated');
+
+			const profile = await this.userProfilesRepository.findOneBy({ userId: user.id });
+			if (profile?.email) {
+				// 承認通知のみ。emailVerified はメール確認とは別軸なので変更しない
+				this.emailService.sendEmail(profile.email, 'Account Approved',
+					'Your account has been approved!<br>Have fun socializing!',
+					'Your account has been approved! Have fun socializing!');
+			}
 
 			return {};
 		});
