@@ -97,7 +97,7 @@ export default class extends Endpoint<typeof meta, typeof paramDef> {
 				throw err;
 			}
 			// usernameを解放して再申請できるようにする
-			await this.usedUsernamesRepository.delete({ username: user.usernameLower });
+			await this.usedUsernamesRepository.delete({ username: user.username.toLowerCase() });
 
 			this.moderationLogService.log(me, 'rejectUserApplication', { applicationId: user.id });
 

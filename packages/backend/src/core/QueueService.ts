@@ -97,6 +97,10 @@ const REPEATABLE_SYSTEM_JOB_DEF = [{
 	name: 'checkExpiredMutings',
 	pattern: '*/5 * * * *',
 }, {
+	name: 'checkExpiredApplications',
+	// 毎日午前5時に起動
+	pattern: '0 5 * * *',
+}, {
 	name: 'bakeBufferedReactions',
 	pattern: '0 0 * * *',
 }, {

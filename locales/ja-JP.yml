@@ -1002,6 +1002,8 @@ noEmailServerWarning: "メールサーバーの設定がされていません。
 thereIsUnresolvedAbuseReportWarning: "未対応の通報があります。"
 pendingUserApprovalsWarning: "承認待ちの登録申請があります。"
 requireApplicationReason: "申請理由を必須にする"
+applicationExpiryDays: "承認待ち申請の有効期限（日）"
+applicationExpiryDaysDescription: "承認待ちのままこの日数を過ぎたアカウントは自動で削除され、ユーザー名は再申請できるようになります。0にすると期限切れ削除は無効になります。"
 registrationMode: "登録モード"
 springrollSettings: "springroll独自機能"
 _registrationMode:

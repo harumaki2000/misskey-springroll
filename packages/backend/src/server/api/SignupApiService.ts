@@ -99,7 +99,7 @@ export class SignupApiService {
 		const { username, password, invitationCode, emailAddress, reason } = body;
 		const host: string | null = process.env.NODE_ENV === 'test' ? (body['host'] ?? null) : null;
 
-		if (await this.usersRepository.exists({ where: { usernameLower: username.toLowerCase(), host: IsNull() } })) {
+		if (await this.usersRepository.exists({ where: { usernameLower: username.toLowerCase(), host: IsNull(), isDeleted: false } })) {
 			throw new FastifyReplyError(400, 'DUPLICATED_USERNAME');
 		}
 		if (await this.usedUsernamesRepository.exists({ where: { username: username.toLowerCase() } })) {

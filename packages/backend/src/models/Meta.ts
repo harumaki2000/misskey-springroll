@@ -199,6 +199,12 @@ export class MiMeta {
 	})
 	public requireApplicationReason: boolean;
 
+	@Column('integer', {
+		default: 30,
+		comment: 'Days until a pending registration application expires (springroll). 0 disables expiry.',
+	})
+	public applicationExpiryDays: number;
+
 	@Column('simple-array', {
 		default: '',
 	})

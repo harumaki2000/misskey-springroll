@@ -81,6 +81,7 @@ export const paramDef = {
 		emailRequiredForSignup: { type: 'boolean' },
 		requireApplicationForSignup: { type: 'boolean' },
 		requireApplicationReason: { type: 'boolean' },
+		applicationExpiryDays: { type: 'integer', minimum: 0, maximum: 3650 },
 		enableHcaptcha: { type: 'boolean' },
 		hcaptchaSiteKey: { type: 'string', nullable: true },
 		hcaptchaSecretKey: { type: 'string', nullable: true },
@@ -375,6 +376,9 @@ export default class extends Endpoint<typeof meta, typeof paramDef> { // eslint-
 			}
 			if (ps.requireApplicationReason !== undefined) {
 				set.requireApplicationReason = ps.requireApplicationReason;
+			}
+			if (ps.applicationExpiryDays !== undefined) {
+				set.applicationExpiryDays = ps.applicationExpiryDays;
 			}
 
 			if (ps.enableHcaptcha !== undefined) {

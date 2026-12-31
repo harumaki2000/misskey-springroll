@@ -4021,6 +4021,14 @@ export interface Locale extends ILocale {
      */
     "requireApplicationReason": string;
     /**
+     * 承認待ち申請の有効期限（日）
+     */
+    "applicationExpiryDays": string;
+    /**
+     * 承認待ちのままこの日数を過ぎたアカウントは自動で削除され、ユーザー名は再申請できるようになります。0にすると期限切れ削除は無効になります。
+     */
+    "applicationExpiryDaysDescription": string;
+    /**
      * 登録モード
      */
     "registrationMode": string;

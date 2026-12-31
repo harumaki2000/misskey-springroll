@@ -92,11 +92,18 @@ describe('registration approval (springroll)', () => {
 		const reject = await api('admin/applications/reject' as any, { applicationId: item.id } as any, root);
 		assert.strictEqual(reject.status, 200);
 
-		const again = await api('signup', {
-			username: 'approvalbob',
-			password: 'password',
-			reason: 'second try',
-		} as any);
-		assert.strictEqual(again.status, 204);
+		// アカウントの物理削除はキューで非同期に行われるため、再申請できるまで待つ
+		let againStatus = 0;
+		for (let i = 0; i < 60; i++) {
+			const again = await api('signup', {
+				username: 'approvalbob',
+				password: 'password',
+				reason: 'second try',
+			} as any);
+			againStatus = again.status;
+			if (againStatus === 204) break;
+			await new Promise(resolve => setTimeout(resolve, 500));
+		}
+		assert.strictEqual(againStatus, 204);
 	});
 });

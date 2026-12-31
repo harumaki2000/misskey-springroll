@@ -90,6 +90,10 @@ export const packedMetaLiteSchema = {
 			type: 'boolean',
 			optional: false, nullable: false,
 		},
+		applicationExpiryDays: {
+			type: 'integer',
+			optional: false, nullable: false,
+		},
 		enableHcaptcha: {
 			type: 'boolean',
 			optional: false, nullable: false,
@@ -342,6 +346,10 @@ export const packedMetaDetailedOnlySchema = {
 				},
 				requireApplicationReason: {
 					type: 'boolean',
+					optional: false, nullable: false,
+				},
+				applicationExpiryDays: {
+					type: 'integer',
 					optional: false, nullable: false,
 				},
 				localTimeline: {

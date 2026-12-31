@@ -17,6 +17,11 @@ SPDX-License-Identifier: AGPL-3.0-only
 			<MkSwitch v-if="registrationMode === 'approval'" v-model="requireApplicationReason" @change="onChange_requireApplicationReason">
 				<template #label>{{ i18n.ts.requireApplicationReason }}</template>
 			</MkSwitch>
+
+			<MkInput v-if="registrationMode === 'approval'" v-model="applicationExpiryDays" type="number" manualSave @update:modelValue="onChange_applicationExpiryDays">
+				<template #label>{{ i18n.ts.applicationExpiryDays }}</template>
+				<template #caption>{{ i18n.ts.applicationExpiryDaysDescription }}</template>
+			</MkInput>
 		</div>
 	</div>
 </PageWithHeader>
@@ -26,6 +31,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 import { computed, ref } from 'vue';
 import MkSelect from '@/components/MkSelect.vue';
 import MkSwitch from '@/components/MkSwitch.vue';
+import MkInput from '@/components/MkInput.vue';
 import * as os from '@/os.js';
 import { misskeyApi } from '@/utility/misskey-api.js';
 import { fetchInstance } from '@/instance.js';
@@ -35,6 +41,7 @@ import { useMkSelect } from '@/composables/use-mkselect.js';
 
 const meta = await misskeyApi('admin/meta');
 const requireApplicationReason = ref(meta.requireApplicationReason);
+const applicationExpiryDays = ref(meta.applicationExpiryDays);
 const {
 	model: registrationMode,
 	def: registrationModeDef,
@@ -59,6 +66,16 @@ async function onChange_registrationMode(value: string) {
 	os.apiWithDialog('admin/update-meta', {
 		disableRegistration: value === 'invite',
 		requireApplicationForSignup: value === 'approval',
+	}).then(() => {
+		fetchInstance(true);
+	});
+}
+
+function onChange_applicationExpiryDays(value: number) {
+	const days = Math.floor(value);
+	if (Number.isNaN(days) || days < 0) return;
+	os.apiWithDialog('admin/update-meta', {
+		applicationExpiryDays: days,
 	}).then(() => {
 		fetchInstance(true);
 	});
