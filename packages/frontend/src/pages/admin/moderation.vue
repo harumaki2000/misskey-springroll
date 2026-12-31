@@ -8,29 +8,11 @@ SPDX-License-Identifier: AGPL-3.0-only
 	<div class="_spacer" style="--MI_SPACER-w: 700px; --MI_SPACER-min: 16px; --MI_SPACER-max: 32px;">
 		<SearchMarker path="/admin/moderation" :label="i18n.ts.moderation" :keywords="['moderation']" icon="ti ti-shield" :inlining="['serverRules']">
 			<div class="_gaps_m">
-				<SearchMarker :keywords="['open', 'registration']">
-					<MkSwitch :modelValue="enableRegistration" @update:modelValue="onChange_enableRegistration">
-						<template #label><SearchLabel>{{ i18n.ts._serverSettings.openRegistration }}</SearchLabel></template>
-						<template #caption>
-							<div><SearchText>{{ i18n.ts._serverSettings.thisSettingWillAutomaticallyOffWhenModeratorsInactive }}</SearchText></div>
-							<div><i class="ti ti-alert-triangle" style="color: var(--MI_THEME-warn);"></i> <SearchText>{{ i18n.ts._serverSettings.openRegistrationWarning }}</SearchText></div>
-						</template>
-					</MkSwitch>
-				</SearchMarker>
-
 				<SearchMarker :keywords="['email', 'required', 'signup']">
 					<MkSwitch v-model="emailRequiredForSignup" @change="onChange_emailRequiredForSignup">
 						<template #label><SearchLabel>{{ i18n.ts.emailRequiredForSignup }}</SearchLabel> ({{ i18n.ts.recommended }})</template>
 					</MkSwitch>
 				</SearchMarker>
-
-				<MkSwitch v-model="requireApplicationForSignup" @change="onChange_requireApplicationForSignup">
-					<template #label>{{ i18n.ts.requireApplicationForSignup }}</template>
-					<template #caption>
-						<div>{{ i18n.ts.requireApplicationForSignupDescription }}</div>
-						<div><i class="ti ti-alert-triangle" style="color: var(--MI_THEME-warn);"></i> {{ i18n.ts.requireApplicationForSignupWarning }}</div>
-					</template>
-				</MkSwitch>
 
 				<SearchMarker :keywords="['ugc', 'content', 'visibility', 'visitor', 'guest']">
 					<MkSelect v-model="ugcVisibilityForVisitor" :items="ugcVisibilityForVisitorDef" @update:modelValue="onChange_ugcVisibilityForVisitor">
@@ -180,8 +162,6 @@ import MkFolder from '@/components/MkFolder.vue';
 import MkSelect from '@/components/MkSelect.vue';
 
 const meta = await misskeyApi('admin/meta');
-const requireApplicationForSignup = ref(meta.requireApplicationForSignup);
-const enableRegistration = ref(!meta.disableRegistration);
 const emailRequiredForSignup = ref(meta.emailRequiredForSignup);
 const {
 	model: ugcVisibilityForVisitor,
@@ -203,35 +183,9 @@ const blockedHosts = ref(meta.blockedHosts.join('\n'));
 const silencedHosts = ref(meta.silencedHosts?.join('\n') ?? '');
 const mediaSilencedHosts = ref(meta.mediaSilencedHosts.join('\n'));
 
-async function onChange_enableRegistration(value: boolean) {
-	if (value) {
-		const { canceled } = await os.confirm({
-			type: 'warning',
-			text: i18n.ts.acknowledgeNotesAndEnable,
-		});
-		if (canceled) return;
-	}
-
-	enableRegistration.value = value;
-
-	os.apiWithDialog('admin/update-meta', {
-		disableRegistration: !value,
-	}).then(() => {
-		fetchInstance(true);
-	});
-}
-
 function onChange_emailRequiredForSignup(value: boolean) {
 	os.apiWithDialog('admin/update-meta', {
 		emailRequiredForSignup: value,
-	}).then(() => {
-		fetchInstance(true);
-	});
-}
-
-function onChange_requireApplicationForSignup(value: boolean) {
-	os.apiWithDialog('admin/update-meta', {
-		requireApplicationForSignup: value,
 	}).then(() => {
 		fetchInstance(true);
 	});

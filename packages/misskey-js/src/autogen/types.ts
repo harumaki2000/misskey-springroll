@@ -5032,24 +5032,6 @@ export type components = {
             usedAt: string | null;
             used: boolean;
         };
-        UserApplication: {
-            /**
-             * Format: id
-             * @example xxxxxxxxxx
-             */
-            id: string;
-            /** Format: date-time */
-            createdAt: string;
-            /** @example alice */
-            username: string;
-            email: string;
-            reason: string;
-            /** @example pending */
-            state: string;
-            /** Format: date-time */
-            reviewedAt: string | null;
-            reviewedBy: components['schemas']['UserLite'] | null;
-        };
         Page: {
             /**
              * Format: id
@@ -5580,6 +5562,7 @@ export type components = {
             disableRegistration: boolean;
             emailRequiredForSignup: boolean;
             requireApplicationForSignup: boolean;
+            requireApplicationReason: boolean;
             enableHcaptcha: boolean;
             hcaptchaSiteKey: string | null;
             enableMcaptcha: boolean;
@@ -5660,6 +5643,7 @@ export type components = {
                 registration: boolean;
                 emailRequiredForSignup: boolean;
                 requireApplicationForSignup: boolean;
+                requireApplicationReason: boolean;
                 localTimeline: boolean;
                 globalTimeline: boolean;
                 hcaptcha: boolean;
@@ -7102,6 +7086,7 @@ export interface operations {
         requestBody: {
             content: {
                 'application/json': {
+                    /** Format: misskey:id */
                     applicationId: string;
                 };
             };
@@ -7196,7 +7181,7 @@ export interface operations {
                         /** Format: date-time */
                         createdAt: string;
                         username: string;
-                        email: string;
+                        email: string | null;
                         reason: string | null;
                         state: string;
                         /** Format: date-time */
@@ -9749,6 +9734,7 @@ export interface operations {
                         cacheRemoteSensitiveFiles: boolean;
                         emailRequiredForSignup: boolean;
                         requireApplicationForSignup: boolean;
+                        requireApplicationReason: boolean;
                         enableHcaptcha: boolean;
                         hcaptchaSiteKey: string | null;
                         enableMcaptcha: boolean;
@@ -13301,6 +13287,7 @@ export interface operations {
                     cacheRemoteSensitiveFiles?: boolean;
                     emailRequiredForSignup?: boolean;
                     requireApplicationForSignup?: boolean;
+                    requireApplicationReason?: boolean;
                     enableHcaptcha?: boolean;
                     hcaptchaSiteKey?: string | null;
                     hcaptchaSecretKey?: string | null;

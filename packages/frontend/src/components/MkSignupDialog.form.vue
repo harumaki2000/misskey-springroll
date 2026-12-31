@@ -10,7 +10,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 	</div>
 	<div class="_spacer" style="--MI_SPACER-min: 20px; --MI_SPACER-max: 32px;">
 		<form class="_gaps_m" autocomplete="new-password" @submit.prevent="onSubmit">
-			<MkInput v-if="instance.disableRegistration" v-model="invitationCode" type="text" :spellcheck="false" required data-testid="signup-invitation-code">
+			<MkInput v-if="instance.disableRegistration || instance.requireApplicationForSignup" v-model="invitationCode" type="text" :spellcheck="false" :required="instance.disableRegistration" data-testid="signup-invitation-code">
 				<template #label>{{ i18n.ts.invitationCode }}</template>
 				<template #prefix><i class="ti ti-key"></i></template>
 			</MkInput>
@@ -29,7 +29,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 					<span v-else-if="usernameState === 'max-range'" style="color: var(--MI_THEME-error)"><i class="ti ti-alert-triangle ti-fw"></i> {{ i18n.ts.tooLong }}</span>
 				</template>
 			</MkInput>
-			<MkInput v-if="instance.emailRequiredForSignup || instance.requireApplicationForSignup" v-model="email" type="email" :spellcheck="false" required data-testid="signup-email">
+			<MkInput v-if="instance.emailRequiredForSignup" v-model="email" type="email" :spellcheck="false" required data-testid="signup-email">
 				<template #label>{{ i18n.ts.emailAddress }} <div v-tooltip:dialog="i18n.ts._signup.emailAddressInfo" class="_button _help"><i class="ti ti-help-circle"></i></div></template>
 				<template #prefix><i class="ti ti-mail"></i></template>
 			</MkInput>
@@ -50,7 +50,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 					<span v-if="passwordRetypeState == 'not-match'" style="color: var(--MI_THEME-error)"><i class="ti ti-alert-triangle ti-fw"></i> {{ i18n.ts.passwordNotMatched }}</span>
 				</template>
 			</MkInput>
-			<MkTextarea v-if="instance.requireApplicationForSignup" v-model="reason" :placeholder="i18n.ts.reason" required/>
+			<MkTextarea v-if="instance.requireApplicationForSignup && invitationCode === ''" v-model="reason" :placeholder="i18n.ts.reason" :required="instance.requireApplicationReason"/>
 			<MkCaptcha v-if="instance.enableHcaptcha" ref="hcaptcha" v-model="hCaptchaResponse" :class="$style.captcha" provider="hcaptcha" :sitekey="instance.hcaptchaSiteKey"/>
 			<MkCaptcha v-if="instance.enableMcaptcha" ref="mcaptcha" v-model="mCaptchaResponse" :class="$style.captcha" provider="mcaptcha" :sitekey="instance.mcaptchaSiteKey" :instanceUrl="instance.mcaptchaInstanceUrl"/>
 			<MkCaptcha v-if="instance.enableRecaptcha" ref="recaptcha" v-model="reCaptchaResponse" :class="$style.captcha" provider="recaptcha" :sitekey="instance.recaptchaSiteKey"/>
@@ -134,9 +134,9 @@ const shouldDisableSubmitting = computed((): boolean => {
 		(instance.enableRecaptcha && !reCaptchaResponse.value) ||
 		(instance.enableTurnstile && !turnstileResponse.value) ||
 		(instance.enableTestcaptcha && !testcaptchaResponse.value) ||
-		((instance.emailRequiredForSignup || instance.requireApplicationForSignup) && email.value === '') ||
+		(instance.emailRequiredForSignup && email.value === '') ||
 		instance.disableRegistration && invitationCode.value === '' ||
-		(instance.requireApplicationForSignup && reason.value.trim() === '') ||
+		(instance.requireApplicationForSignup && instance.requireApplicationReason && invitationCode.value === '' && reason.value.trim() === '') ||
 		(usernameState.value !== 'ok') ||
 		(passwordRetypeState.value !== 'match');
 });
@@ -237,7 +237,7 @@ async function onSubmit(): Promise<void> {
 
 	if (res && res.ok) {
 		if (res.status === 204) {
-			if (instance.requireApplicationForSignup) {
+			if (instance.requireApplicationForSignup && invitationCode.value === '') {
 				os.alert({
 					type: 'success',
 					title: '申請を送信しました',

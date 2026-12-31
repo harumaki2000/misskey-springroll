@@ -24,7 +24,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 				<div :class="$style.label">{{ i18n.ts.username }}</div>
 				<div>{{ application.username }}</div>
 			</div>
-			<div>
+			<div v-if="application.email">
 				<div :class="$style.label">{{ i18n.ts.emailAddress }}</div>
 				<div>{{ application.email }}</div>
 			</div>

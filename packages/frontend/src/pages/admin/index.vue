@@ -14,6 +14,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 				<div class="_gaps_s">
 					<MkInfo v-if="thereIsUnresolvedAbuseReport" warn>{{ i18n.ts.thereIsUnresolvedAbuseReportWarning }} <MkA to="/admin/abuses" class="_link">{{ i18n.ts.check }}</MkA></MkInfo>
+					<MkInfo v-if="thereArePendingUserApprovals" warn>{{ i18n.ts.pendingUserApprovalsWarning }} <MkA to="/admin/approvals" class="_link">{{ i18n.ts.check }}</MkA></MkInfo>
 					<MkInfo v-if="noMaintainerInformation" warn>{{ i18n.ts.noMaintainerInformationWarning }} <MkA to="/admin/settings" class="_link">{{ i18n.ts.configure }}</MkA></MkInfo>
 					<MkInfo v-if="noInquiryUrl" warn>{{ i18n.ts.noInquiryUrlWarning }} <MkA to="/admin/settings" class="_link">{{ i18n.ts.configure }}</MkA></MkInfo>
 					<MkInfo v-if="noBotProtection" warn>{{ i18n.ts.noBotProtectionWarning }} <MkA to="/admin/security" class="_link">{{ i18n.ts.configure }}</MkA></MkInfo>
@@ -71,6 +72,7 @@ const noBotProtection = computed(() => !instance.disableRegistration && !instanc
 const noEmailServer = computed(() => !instance.enableEmail);
 const noInquiryUrl = computed(() => isEmpty(instance.inquiryUrl));
 const thereIsUnresolvedAbuseReport = ref(false);
+const thereArePendingUserApprovals = ref(false);
 const currentPage = computed(() => router.currentRef.value.child);
 
 misskeyApi('admin/abuse-user-reports', {
@@ -79,6 +81,13 @@ misskeyApi('admin/abuse-user-reports', {
 }).then(reports => {
 	if (reports.length > 0) thereIsUnresolvedAbuseReport.value = true;
 });
+
+misskeyApi('admin/applications/list', {
+	state: 'pending',
+	limit: 1,
+}).then(applications => {
+	if (applications.length > 0) thereArePendingUserApprovals.value = true;
+}).catch(() => {});
 
 const NARROW_THRESHOLD = 600;
 const ro = new ResizeObserver((entries, observer) => {
@@ -111,6 +120,11 @@ const menuDef = computed<SuperMenuDef[]>(() => [{
 		text: i18n.ts._admin.approvals.title,
 		to: '/admin/approvals',
 		active: currentPage.value?.route.name === 'approvals',
+	}, {
+		icon: 'ti ti-sparkles',
+		text: i18n.ts.springrollSettings,
+		to: '/admin/springroll',
+		active: currentPage.value?.route.name === 'springroll',
 	}, {
 		icon: 'ti ti-users',
 		text: i18n.ts.users,

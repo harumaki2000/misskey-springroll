@@ -141,6 +141,12 @@ export class SigninApiService {
 			});
 		}
 
+		if (!user.approved && this.meta.requireApplicationForSignup) {
+			return error(403, {
+				id: 'a1b2c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d',
+			});
+		}
+
 		const profile = await this.userProfilesRepository.findOneByOrFail({ userId: user.id });
 		const securityKeysAvailable = await this.userSecurityKeysRepository.countBy({ userId: user.id }).then(result => result >= 1);
 

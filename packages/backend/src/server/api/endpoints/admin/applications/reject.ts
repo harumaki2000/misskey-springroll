@@ -4,10 +4,14 @@
  */
 
 import { Inject, Injectable } from '@nestjs/common';
+import { IsNull } from 'typeorm';
 import { Endpoint } from '@/server/api/endpoint-base.js';
 import { DI } from '@/di-symbols.js';
-import type { UserApplicationsRepository } from '@/models/_.js';
+import type { MiMeta, UsedUsernamesRepository, UserProfilesRepository, UsersRepository } from '@/models/_.js';
 import { ModerationLogService } from '@/core/ModerationLogService.js';
+import { EmailService } from '@/core/email/EmailService.js';
+import { DeleteAccountService } from '@/core/DeleteAccountService.js';
+import { RoleService } from '@/core/RoleService.js';
 import { ApiError } from '@/server/api/error.js';
 
 export const meta = {
@@ -42,27 +46,66 @@ export const paramDef = {
 @Injectable()
 export default class extends Endpoint<typeof meta, typeof paramDef> {
 	constructor(
-		@Inject(DI.userApplicationsRepository)
-		private userApplicationsRepository: UserApplicationsRepository,
+		@Inject(DI.meta)
+		private instanceMeta: MiMeta,
+
+		@Inject(DI.usersRepository)
+		private usersRepository: UsersRepository,
+
+		@Inject(DI.userProfilesRepository)
+		private userProfilesRepository: UserProfilesRepository,
+
+		@Inject(DI.usedUsernamesRepository)
+		private usedUsernamesRepository: UsedUsernamesRepository,
+
 		private moderationLogService: ModerationLogService,
+		private emailService: EmailService,
+		private deleteAccountService: DeleteAccountService,
+		private roleService: RoleService,
 	) {
 		super(meta, paramDef, async (ps, me) => {
-			const application = await this.userApplicationsRepository.findOneBy({ id: ps.applicationId });
-
-			if (!application) {
+			const user = await this.usersRepository.findOneBy({
+				id: ps.applicationId,
+				host: IsNull(),
+			});
+			if (user == null || user.isDeleted) {
 				throw new ApiError(meta.errors.notFound);
 			}
-			if (application.state !== 'pending') {
+			if (user.approved || !this.instanceMeta.requireApplicationForSignup) {
+				throw new ApiError(meta.errors.notPending);
+			}
+			if (await this.roleService.isModerator(user)) {
 				throw new ApiError(meta.errors.notPending);
 			}
 
-			await this.userApplicationsRepository.update(application.id, {
-				state: 'rejected',
-				reviewedById: me.id,
-				reviewedAt: new Date(),
-			});
+			const profile = await this.userProfilesRepository.findOneBy({ userId: user.id });
+			const email = profile?.email ?? null;
 
-			this.moderationLogService.log(me, 'rejectUserApplication', { applicationId: application.id });
+			// 承認との競合を防ぐため、先に削除中として確保する
+			const claim = await this.usersRepository.update(
+				{ id: user.id, approved: false, isDeleted: false },
+				{ isDeleted: true },
+			);
+			if (claim.affected === 0) {
+				throw new ApiError(meta.errors.notPending);
+			}
+
+			try {
+				await this.deleteAccountService.deleteAccount(user);
+			} catch (err) {
+				await this.usersRepository.update({ id: user.id }, { isDeleted: false });
+				throw err;
+			}
+			// usernameを解放して再申請できるようにする
+			await this.usedUsernamesRepository.delete({ username: user.usernameLower });
+
+			this.moderationLogService.log(me, 'rejectUserApplication', { applicationId: user.id });
+
+			if (email) {
+				this.emailService.sendEmail(email, 'Account declined',
+					'Your account has been declined.',
+					'Your account has been declined.');
+			}
 
 			return {};
 		});

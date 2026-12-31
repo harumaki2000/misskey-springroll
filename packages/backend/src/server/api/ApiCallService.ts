@@ -453,6 +453,15 @@ export class ApiCallService implements OnApplicationShutdown {
 			throw new ApiError(userIsDeleted);
 		}
 
+		if (user != null && !user.approved && this.meta.requireApplicationForSignup && this.meta.rootUserId !== user.id) {
+			throw new ApiError({
+				message: 'Your account is not approved yet.',
+				code: 'ACCOUNT_NOT_APPROVED',
+				id: 'b2c3d4e5-6f7a-4b8c-9d0e-1f2a3b4c5d6e',
+				kind: 'permission',
+			});
+		}
+
 		if (ep.meta.secure && !isSecure) {
 			throw new ApiError(accessDenied);
 		}
