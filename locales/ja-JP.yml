@@ -1003,6 +1003,7 @@ thereIsUnresolvedAbuseReportWarning: "未対応の通報があります。"
 pendingUserApprovalsWarning: "承認待ちの登録申請があります。"
 requireApplicationReason: "申請理由を必須にする"
 registrationMode: "登録モード"
+springrollSettings: "springroll独自機能"
 _registrationMode:
   open: "オープン登録"
   approval: "承認申請制"

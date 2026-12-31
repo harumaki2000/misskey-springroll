@@ -117,6 +117,10 @@ export const ROUTE_DEF = [{
 		name: 'preferences',
 		component: page(() => import('@/pages/settings/preferences.vue')),
 	}, {
+		path: '/springroll',
+		name: 'springroll',
+		component: page(() => import('@/pages/settings/springroll.vue')),
+	}, {
 		path: '/theme/install',
 		name: 'theme',
 		component: page(() => import('@/pages/settings/theme.install.vue')),
@@ -394,6 +398,10 @@ export const ROUTE_DEF = [{
 		path: '/approvals',
 		name: 'approvals',
 		component: page(() => import('@/pages/admin/approvals.vue')),
+	}, {
+		path: '/springroll',
+		name: 'springroll',
+		component: page(() => import('@/pages/admin/springroll.vue')),
 	}, {
 		path: '/users',
 		name: 'users',

@@ -4024,6 +4024,10 @@ export interface Locale extends ILocale {
      * 登録モード
      */
     "registrationMode": string;
+    /**
+     * springroll独自機能
+     */
+    "springrollSettings": string;
     "_registrationMode": {
         /**
          * オープン登録

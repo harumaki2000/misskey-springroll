@@ -989,6 +989,7 @@ thereIsUnresolvedAbuseReportWarning: "There are unsolved reports."
 pendingUserApprovalsWarning: "There are pending registration applications."
 requireApplicationReason: "Require a reason for application"
 registrationMode: "Registration mode"
+springrollSettings: "springroll custom features"
 _registrationMode:
   open: "Open registration"
   approval: "Approval required"

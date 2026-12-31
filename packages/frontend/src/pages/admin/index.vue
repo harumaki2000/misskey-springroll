@@ -121,6 +121,11 @@ const menuDef = computed<SuperMenuDef[]>(() => [{
 		to: '/admin/approvals',
 		active: currentPage.value?.route.name === 'approvals',
 	}, {
+		icon: 'ti ti-sparkles',
+		text: i18n.ts.springrollSettings,
+		to: '/admin/springroll',
+		active: currentPage.value?.route.name === 'springroll',
+	}, {
 		icon: 'ti ti-users',
 		text: i18n.ts.users,
 		to: '/admin/users',
