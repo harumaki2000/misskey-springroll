@@ -306,6 +306,14 @@ function onSigninApiError(err?: any): void {
 			showSuspendedDialog();
 			break;
 		}
+		case 'a1b2c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d': {
+			os.alert({
+				type: 'error',
+				title: i18n.ts.loginFailed,
+				text: i18n.ts.accountNotApprovedYet,
+			});
+			break;
+		}
 		case '22d05606-fbcf-421a-a2db-b32610dcfd1b': {
 			os.alert({
 				type: 'error',

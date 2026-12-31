@@ -1285,6 +1285,14 @@ export interface Locale extends ILocale {
      */
     "requireApplicationForSignupWarning": string;
     /**
+     * メールアドレスの確認が完了しました。管理者の承認が終わるまでログインできません。承認されるとメールでお知らせします。
+     */
+    "emailVerifiedApprovalPending": string;
+    /**
+     * このアカウントはまだ承認されていません。管理者の承認をお待ちください。
+     */
+    "accountNotApprovedYet": string;
+    /**
      * 申請理由
      */
     "reason": string;
@@ -4033,7 +4041,7 @@ export interface Locale extends ILocale {
      */
     "registrationMode": string;
     /**
-     * springroll独自機能
+     * 独自機能
      */
     "springrollSettings": string;
     "_registrationMode": {

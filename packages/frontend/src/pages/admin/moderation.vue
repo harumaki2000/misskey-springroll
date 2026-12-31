@@ -8,11 +8,40 @@ SPDX-License-Identifier: AGPL-3.0-only
 	<div class="_spacer" style="--MI_SPACER-w: 700px; --MI_SPACER-min: 16px; --MI_SPACER-max: 32px;">
 		<SearchMarker path="/admin/moderation" :label="i18n.ts.moderation" :keywords="['moderation']" icon="ti ti-shield" :inlining="['serverRules']">
 			<div class="_gaps_m">
+				<SearchMarker :keywords="['open', 'registration']">
+					<MkSwitch :modelValue="enableRegistration" @update:modelValue="onChange_enableRegistration">
+						<template #label><SearchLabel>{{ i18n.ts._serverSettings.openRegistration }}</SearchLabel></template>
+						<template #caption>
+							<div><SearchText>{{ i18n.ts._serverSettings.thisSettingWillAutomaticallyOffWhenModeratorsInactive }}</SearchText></div>
+							<div><i class="ti ti-alert-triangle" style="color: var(--MI_THEME-warn);"></i> <SearchText>{{ i18n.ts._serverSettings.openRegistrationWarning }}</SearchText></div>
+						</template>
+					</MkSwitch>
+				</SearchMarker>
+
 				<SearchMarker :keywords="['email', 'required', 'signup']">
 					<MkSwitch v-model="emailRequiredForSignup" @change="onChange_emailRequiredForSignup">
 						<template #label><SearchLabel>{{ i18n.ts.emailRequiredForSignup }}</SearchLabel> ({{ i18n.ts.recommended }})</template>
 					</MkSwitch>
 				</SearchMarker>
+
+				<SearchMarker :keywords="['approval', 'application', 'signup']">
+					<MkSwitch v-model="requireApplicationForSignup" @change="onChange_requireApplicationForSignup">
+						<template #label><SearchLabel>{{ i18n.ts.requireApplicationForSignup }}</SearchLabel> <span :class="$style.customFeatureLabel">{{ i18n.ts.springrollSettings }}</span></template>
+						<template #caption>
+							<div><SearchText>{{ i18n.ts.requireApplicationForSignupDescription }}</SearchText></div>
+							<div v-if="!enableRegistration"><i class="ti ti-alert-triangle" style="color: var(--MI_THEME-warn);"></i> <SearchText>{{ i18n.ts.requireApplicationForSignupWarning }}</SearchText></div>
+						</template>
+					</MkSwitch>
+				</SearchMarker>
+
+				<MkSwitch v-if="requireApplicationForSignup" v-model="requireApplicationReason" @change="onChange_requireApplicationReason">
+					<template #label>{{ i18n.ts.requireApplicationReason }} <span :class="$style.customFeatureLabel">{{ i18n.ts.springrollSettings }}</span></template>
+				</MkSwitch>
+
+				<MkInput v-if="requireApplicationForSignup" v-model="applicationExpiryDays" type="number" manualSave @update:modelValue="onChange_applicationExpiryDays">
+					<template #label>{{ i18n.ts.applicationExpiryDays }} <span :class="$style.customFeatureLabel">{{ i18n.ts.springrollSettings }}</span></template>
+					<template #caption>{{ i18n.ts.applicationExpiryDaysDescription }}</template>
+				</MkInput>
 
 				<SearchMarker :keywords="['ugc', 'content', 'visibility', 'visitor', 'guest']">
 					<MkSelect v-model="ugcVisibilityForVisitor" :items="ugcVisibilityForVisitorDef" @update:modelValue="onChange_ugcVisibilityForVisitor">
@@ -162,6 +191,10 @@ import MkFolder from '@/components/MkFolder.vue';
 import MkSelect from '@/components/MkSelect.vue';
 
 const meta = await misskeyApi('admin/meta');
+const enableRegistration = ref(!meta.disableRegistration);
+const requireApplicationForSignup = ref(meta.requireApplicationForSignup);
+const requireApplicationReason = ref(meta.requireApplicationReason);
+const applicationExpiryDays = ref(meta.applicationExpiryDays);
 const emailRequiredForSignup = ref(meta.emailRequiredForSignup);
 const {
 	model: ugcVisibilityForVisitor,
@@ -182,6 +215,50 @@ const preservedUsernames = ref(meta.preservedUsernames.join('\n'));
 const blockedHosts = ref(meta.blockedHosts.join('\n'));
 const silencedHosts = ref(meta.silencedHosts?.join('\n') ?? '');
 const mediaSilencedHosts = ref(meta.mediaSilencedHosts.join('\n'));
+
+async function onChange_enableRegistration(value: boolean) {
+	if (value) {
+		const { canceled } = await os.confirm({
+			type: 'warning',
+			text: i18n.ts.acknowledgeNotesAndEnable,
+		});
+		if (canceled) return;
+	}
+
+	enableRegistration.value = value;
+
+	os.apiWithDialog('admin/update-meta', {
+		disableRegistration: !value,
+	}).then(() => {
+		fetchInstance(true);
+	});
+}
+
+function onChange_requireApplicationForSignup(value: boolean) {
+	os.apiWithDialog('admin/update-meta', {
+		requireApplicationForSignup: value,
+	}).then(() => {
+		fetchInstance(true);
+	});
+}
+
+function onChange_requireApplicationReason(value: boolean) {
+	os.apiWithDialog('admin/update-meta', {
+		requireApplicationReason: value,
+	}).then(() => {
+		fetchInstance(true);
+	});
+}
+
+function onChange_applicationExpiryDays(value: number) {
+	const days = Math.floor(value);
+	if (Number.isNaN(days) || days < 0) return;
+	os.apiWithDialog('admin/update-meta', {
+		applicationExpiryDays: days,
+	}).then(() => {
+		fetchInstance(true);
+	});
+}
 
 function onChange_emailRequiredForSignup(value: boolean) {
 	os.apiWithDialog('admin/update-meta', {
@@ -270,3 +347,16 @@ definePage(() => ({
 	icon: 'ti ti-shield',
 }));
 </script>
+
+<style lang="scss" module>
+.customFeatureLabel {
+	display: inline-block;
+	margin-left: 0.5em;
+	padding: 0.1em 0.6em;
+	border-radius: 999px;
+	font-size: 0.8em;
+	color: var(--MI_THEME-accent);
+	border: solid 1px var(--MI_THEME-accent);
+	vertical-align: middle;
+}
+</style>
