@@ -38,3 +38,17 @@ services:
 #    volumes:
 #      - ./meili_data:/meili_data
 
+
+  # メール認証テスト用SMTPキャプチャ（springroll）
+  # 通常は起動しない。使うときだけ:
+  #   docker compose -f compose.local-db.yml --profile mail-test up -d mailpit
+  # SMTP: 127.0.0.1:1025 / Web UI: http://127.0.0.1:8025
+  # Tailscale経由でUIを見たい場合は MAILPIT_UI_BIND にtailnet IPを指定する。
+  # 例: MAILPIT_UI_BIND=100.x.y.z docker compose -f compose.local-db.yml --profile mail-test up -d mailpit
+  mailpit:
+    image: axllent/mailpit:latest
+    profiles:
+      - mail-test
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "${MAILPIT_UI_BIND:-127.0.0.1}:8025:8025"
