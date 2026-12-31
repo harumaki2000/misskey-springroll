@@ -614,8 +614,8 @@ importers:
         specifier: 3.6.7
         version: 3.6.7(supports-color@10.2.2)
       ws:
-        specifier: 8.23.3
-        version: 8.23.3(bufferutil@4.2.0)(utf-8-validate@6.1.0)
+        specifier: 8.23.4
+        version: 8.23.4(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       xev:
         specifier: 3.0.2
         version: 3.0.2
@@ -1073,10 +1073,8 @@ importers:
         specifier: 4.0.8
         version: 4.0.8
       minimatch:
-
         specifier: 11.0.13
         version: 11.0.13
-
       msw:
         specifier: 3.0.11
         version: 3.0.11(@types/node@26.6.12)(supports-color@5.5.0)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16))
@@ -1115,9 +1113,7 @@ importers:
         version: 10.6.10(@types/react@19.3.4)(bufferutil@4.2.0)(prettier@3.10.3)(react@19.3.1)(utf-8-validate@6.1.0)
       storybook-addon-misskey-theme:
         specifier: github:misskey-dev/storybook-addon-misskey-theme
-
-        version: https://codeload.github.com/misskey-dev/storybook-addon-misskey-theme/tar.gz/cf583db098365b2ccc81a82f63ca9c93bc32b640(3906a91cad760214abd0a8028f0cee5c)
-
+        version: https://codeload.github.com/misskey-dev/storybook-addon-misskey-theme/tar.gz/cf583db098365b2ccc81a82f63ca9c93bc32b640(d16a9c26b1e7275bd6427177085c8c27)
       tsx:
         specifier: 4.23.16
         version: 4.23.16
@@ -2305,10 +2301,8 @@ packages:
   '@ioredis/commands@2.4.0':
     resolution: {integrity: sha512-fyu7ZM5RvtsYZ3pz4DFlPqSGB3aoVD9ir0vL6/TLtRo8EMuC7f0Z+qGBskDkUL/gJs5fzelxityZAfNNUCrVrQ==}
 
-
   '@isaacs/nonrecursive-glob-match@1.1.0':
     resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
-
 
   '@jridgewell/resolve-uri@3.1.3':
     resolution: {integrity: sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==}
@@ -6365,10 +6359,8 @@ packages:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
 
-
   minimatch@11.0.13:
     resolution: {integrity: sha512-TWcAlkmh2ownNpGJH476QHAIPg4OOf/tp1RsGS6xsvdc9xmrhRvImOZamqTrcW6z22e/DAuMnGwGPS0loIE88w==}
-
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -6618,6 +6610,7 @@ packages:
 
   openapi-typescript@7.13.0:
     resolution: {integrity: sha512-EFP392gcqXS7ntPvbhBzbF8TyBA+baIYEm791Hy5YkjDYKTnk/Tn5OQeKm5BIZvJihpp8Zzr4hzx0Irde1LNGQ==}
+    deprecated: openapi-typescript is in maintenance mode, and will not be getting any new updates or security fixes. please move to an alternative package.
     hasBin: true
     peerDependencies:
       typescript: ^5.x
@@ -7653,10 +7646,8 @@ packages:
     resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
     engines: {node: '>=20'}
 
-
   tar@8.1.9:
     resolution: {integrity: sha512-Plyss5boVYRxjz6MJKWsEvXdCsIHqIheY/E/ZqbNIbsPhh0IBIvfumnSHzjeZT3tNV3k5+37+YR5sGoFi9ZIBg==}
-
     engines: {node: '>=22'}
 
   taskkill@5.0.0:
@@ -8318,8 +8309,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.23.3:
-    resolution: {integrity: sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -8939,7 +8930,7 @@ snapshots:
       '@fastify/reply-from': 12.9.2
       fast-querystring: 1.1.2
       fastify-plugin: 6.0.1
-      ws: 8.23.3(bufferutil@4.2.0)(utf-8-validate@6.1.0)
+      ws: 8.23.4(bufferutil@4.2.0)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -9184,9 +9175,7 @@ snapshots:
 
   '@ioredis/commands@2.4.0': {}
 
-
   '@isaacs/nonrecursive-glob-match@1.1.0': {}
-
 
   '@jridgewell/resolve-uri@3.1.3': {}
 
@@ -10914,9 +10903,7 @@ snapshots:
       '@typescript-eslint/types': 8.76.0
       '@typescript-eslint/visitor-keys': 8.76.0
       debug: 4.4.3(supports-color@10.2.2)
-
       minimatch: 11.0.13
-
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(@typescript/typescript6@6.0.2)
@@ -10933,9 +10920,7 @@ snapshots:
       '@typescript-eslint/types': 8.76.0
       '@typescript-eslint/visitor-keys': 8.76.0
       debug: 4.4.3(supports-color@10.2.2)
-
       minimatch: 11.0.13
-
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -10952,9 +10937,7 @@ snapshots:
       '@typescript-eslint/types': 8.76.0
       '@typescript-eslint/visitor-keys': 8.76.0
       debug: 4.4.3(supports-color@5.5.0)
-
       minimatch: 11.0.13
-
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -11141,7 +11124,7 @@ snapshots:
       sirv: 3.0.2
       tinyrainbow: 3.2.1
       vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4(bufferutil@4.2.0)(utf-8-validate@6.1.0))(msw@3.0.11(@types/node@26.6.12)(@typescript/typescript6@6.0.2)(supports-color@10.2.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16))
-      ws: 8.23.3(bufferutil@4.2.0)(utf-8-validate@6.1.0)
+      ws: 8.23.4(bufferutil@4.2.0)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - '@vitest/browser-playwright'
       - '@vitest/coverage-v8'
@@ -11163,7 +11146,7 @@ snapshots:
       sirv: 3.0.2
       tinyrainbow: 3.2.1
       vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4(bufferutil@4.2.0)(utf-8-validate@6.1.0))(msw@3.0.11(@types/node@26.6.12)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16))
-      ws: 8.23.3(bufferutil@4.2.0)(utf-8-validate@6.1.0)
+      ws: 8.23.4(bufferutil@4.2.0)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - '@vitest/browser-playwright'
       - '@vitest/coverage-v8'
@@ -11185,7 +11168,7 @@ snapshots:
       sirv: 3.0.2
       tinyrainbow: 3.2.1
       vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4(bufferutil@4.2.0)(utf-8-validate@6.1.0))(msw@3.0.11(@types/node@26.6.12)(supports-color@5.5.0)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16)))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(sass-embedded@1.109.0)(sass@1.109.0)(tsx@4.23.16))
-      ws: 8.23.3(bufferutil@4.2.0)(utf-8-validate@6.1.0)
+      ws: 8.23.4(bufferutil@4.2.0)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - '@vitest/browser-playwright'
       - '@vitest/coverage-v8'
@@ -12972,9 +12955,7 @@ snapshots:
 
   glob@14.0.9:
     dependencies:
-
       minimatch: 11.0.13
-
       minipass: 7.1.3
       path-scurry: 3.0.3
 
@@ -13021,7 +13002,7 @@ snapshots:
       buffer-image-size: 0.6.4
       entities: 7.0.1
       whatwg-mimetype: 3.0.0
-      ws: 8.23.3(bufferutil@4.2.0)(utf-8-validate@6.1.0)
+      ws: 8.23.4(bufferutil@4.2.0)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -13138,9 +13119,7 @@ snapshots:
 
   ignore-walk@9.0.1:
     dependencies:
-
       minimatch: 11.0.13
-
 
   ignore@5.3.2: {}
 
@@ -15367,7 +15346,7 @@ snapshots:
       es-errors: 1.3.0
       internal-slot: 1.1.0
 
-  storybook-addon-misskey-theme@https://codeload.github.com/misskey-dev/storybook-addon-misskey-theme/tar.gz/cf583db098365b2ccc81a82f63ca9c93bc32b640(3906a91cad760214abd0a8028f0cee5c):
+  storybook-addon-misskey-theme@https://codeload.github.com/misskey-dev/storybook-addon-misskey-theme/tar.gz/cf583db098365b2ccc81a82f63ca9c93bc32b640(d16a9c26b1e7275bd6427177085c8c27):
     dependencies:
       '@storybook/blocks': 8.6.19(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@10.6.10(@types/react@19.3.4)(bufferutil@4.2.0)(prettier@3.10.3)(react@19.3.1)(utf-8-validate@6.1.0))
       '@storybook/components': 8.6.19(storybook@10.6.10(@types/react@19.3.4)(bufferutil@4.2.0)(prettier@3.10.3)(react@19.3.1)(utf-8-validate@6.1.0))
@@ -15398,7 +15377,7 @@ snapshots:
       recast: 0.23.21
       semver: 7.8.6
       use-sync-external-store: 1.7.0(react@19.3.1)
-      ws: 8.23.3(bufferutil@4.2.0)(utf-8-validate@6.1.0)
+      ws: 8.23.4(bufferutil@4.2.0)(utf-8-validate@6.1.0)
     optionalDependencies:
       '@types/react': 19.3.4
       prettier: 3.10.3
@@ -16190,7 +16169,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.23.3(bufferutil@4.2.0)(utf-8-validate@6.1.0):
+  ws@8.23.4(bufferutil@4.2.0)(utf-8-validate@6.1.0):
     optionalDependencies:
       bufferutil: 4.2.0
       utf-8-validate: 6.1.0
