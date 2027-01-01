@@ -7179,13 +7179,18 @@ export interface operations {
                 };
                 content: {
                     'application/json': {
+                        /**
+                         * Format: id
+                         * @example xxxxxxxxxx
+                         */
                         id: string;
                         /** Format: date-time */
                         createdAt: string;
                         username: string;
                         email: string | null;
                         reason: string | null;
-                        state: string;
+                        /** @enum {string} */
+                        state: 'pending' | 'approved' | 'rejected';
                         /** Format: date-time */
                         reviewedAt: string | null;
                         reviewedBy: components['schemas']['UserLite'] | null;

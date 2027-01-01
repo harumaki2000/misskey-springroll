@@ -16,6 +16,7 @@ import { ApiError } from '@/server/api/error.js';
 
 export const meta = {
 	tags: ['admin'],
+
 	requireCredential: true,
 	requireModerator: true,
 	secure: true,
@@ -44,7 +45,7 @@ export const paramDef = {
 } as const;
 
 @Injectable()
-export default class extends Endpoint<typeof meta, typeof paramDef> {
+export default class extends Endpoint<typeof meta, typeof paramDef> { // eslint-disable-line import/no-default-export
 	constructor(
 		@Inject(DI.meta)
 		private instanceMeta: MiMeta,

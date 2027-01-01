@@ -13,23 +13,57 @@ import { UserEntityService } from '@/core/entities/UserEntityService.js';
 
 export const meta = {
 	tags: ['admin'],
+
 	requireCredential: true,
 	requireModerator: true,
 	secure: true,
 	kind: 'read:admin:user-applications',
+
 	res: {
 		type: 'array',
+		optional: false, nullable: false,
 		items: {
 			type: 'object',
+			optional: false, nullable: false,
 			properties: {
-				id: { type: 'string' },
-				createdAt: { type: 'string', format: 'date-time' },
-				username: { type: 'string' },
-				email: { type: 'string', nullable: true },
-				reason: { type: 'string', nullable: true },
-				state: { type: 'string' },
-				reviewedAt: { type: 'string', format: 'date-time', nullable: true },
-				reviewedBy: { type: 'object', nullable: true, ref: 'UserLite' },
+				id: {
+					type: 'string',
+					optional: false, nullable: false,
+					format: 'id',
+					example: 'xxxxxxxxxx',
+				},
+				createdAt: {
+					type: 'string',
+					optional: false, nullable: false,
+					format: 'date-time',
+				},
+				username: {
+					type: 'string',
+					optional: false, nullable: false,
+				},
+				email: {
+					type: 'string',
+					optional: false, nullable: true,
+				},
+				reason: {
+					type: 'string',
+					optional: false, nullable: true,
+				},
+				state: {
+					type: 'string',
+					optional: false, nullable: false,
+					enum: ['pending', 'approved', 'rejected'],
+				},
+				reviewedAt: {
+					type: 'string',
+					optional: false, nullable: true,
+					format: 'date-time',
+				},
+				reviewedBy: {
+					type: 'object',
+					optional: false, nullable: true,
+					ref: 'UserLite',
+				},
 			},
 		},
 	},
@@ -47,7 +81,7 @@ export const paramDef = {
 } as const;
 
 @Injectable()
-export default class extends Endpoint<typeof meta, typeof paramDef> {
+export default class extends Endpoint<typeof meta, typeof paramDef> { // eslint-disable-line import/no-default-export
 	constructor(
 		@Inject(DI.usersRepository)
 		private usersRepository: UsersRepository,
@@ -61,7 +95,7 @@ export default class extends Endpoint<typeof meta, typeof paramDef> {
 		private userEntityService: UserEntityService,
 		private idService: IdService,
 	) {
-		super(meta, paramDef, async (ps, me) => {
+		super(meta, paramDef, async (ps) => {
 			const order = ps.sort === '+createdAt' ? 'ASC' : 'DESC';
 
 			const packReviewer = async (userId: string | null | undefined) => {
@@ -142,7 +176,7 @@ export default class extends Endpoint<typeof meta, typeof paramDef> {
 						username: (log.info.username as string | undefined) ?? applicationId,
 						email: (log.info.email as string | null | undefined) ?? null,
 						reason: (log.info.reason as string | null | undefined) ?? null,
-						state: 'rejected',
+						state: 'rejected' as const,
 						reviewedAt: this.idService.parse(log.id).date.toISOString(),
 						reviewedBy: await packReviewer(log.userId),
 					};
