@@ -3504,6 +3504,8 @@ type SignupPendingRequest = {
 type SignupPendingResponse = {
     id: User['id'];
     i: string;
+} | {
+    approvalPending: true;
 };
 
 // @public (undocumented)

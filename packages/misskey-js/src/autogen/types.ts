@@ -5563,7 +5563,6 @@ export type components = {
             emailRequiredForSignup: boolean;
             requireApplicationForSignup: boolean;
             requireApplicationReason: boolean;
-            applicationExpiryDays: number;
             enableHcaptcha: boolean;
             hcaptchaSiteKey: string | null;
             enableMcaptcha: boolean;
@@ -5645,7 +5644,6 @@ export type components = {
                 emailRequiredForSignup: boolean;
                 requireApplicationForSignup: boolean;
                 requireApplicationReason: boolean;
-                applicationExpiryDays: number;
                 localTimeline: boolean;
                 globalTimeline: boolean;
                 hcaptcha: boolean;
