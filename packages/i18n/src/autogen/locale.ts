@@ -1325,6 +1325,10 @@ export interface Locale extends ILocale {
      */
     "waitForAdminApproval": string;
     /**
+     * {email} に確認メールを送信しました。メールアドレスの確認が完了したら、管理者の承認をお待ちください。
+     */
+    "applicationSubmittedEmailSent": ParameterizedString<"email">;
+    /**
      * 下記に同意する
      */
     "agreeBelow": string;

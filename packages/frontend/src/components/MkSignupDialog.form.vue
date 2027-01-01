@@ -240,8 +240,10 @@ async function onSubmit(): Promise<void> {
 			if (instance.requireApplicationForSignup && invitationCode.value === '') {
 				os.alert({
 					type: 'success',
-					title: '申請を送信しました',
-					text: '管理者の承認をお待ちください。',
+					title: i18n.ts.applicationSubmitted,
+					text: instance.emailRequiredForSignup
+						? (i18n.ts.applicationSubmittedEmailSent as string).replace('{email}', email.value)
+						: i18n.ts.waitForAdminApproval,
 				});
 			} else {
 				os.alert({
