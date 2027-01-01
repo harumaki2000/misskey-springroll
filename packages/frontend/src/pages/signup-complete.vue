@@ -59,7 +59,7 @@ function submit() {
 	misskeyApi('signup-pending', {
 		code: props.code,
 	}).then(res => {
-		if ('approvalPending' in res && res.approvalPending) {
+		if (!('i' in res)) {
 			submitting.value = false;
 			approvalPending.value = true;
 			return;
