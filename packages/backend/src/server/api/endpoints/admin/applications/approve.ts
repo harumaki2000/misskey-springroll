@@ -12,15 +12,15 @@ import { ModerationLogService } from '@/core/ModerationLogService.js';
 import { EmailService } from '@/core/email/EmailService.js';
 import { UserService } from '@/core/UserService.js';
 import { ApiError } from '@/server/api/error.js';
-import type { MiUser } from '@/models/User.js';
 
 export const meta = {
 	tags: ['admin'],
+
 	requireCredential: true,
 	requireModerator: true,
 	secure: true,
 	kind: 'write:admin:user-applications',
-	res: { type: 'object', properties: {} },
+	res: { type: 'object', properties: {}, required: [] },
 	errors: {
 		notFound: {
 			message: 'Application not found.',
@@ -44,7 +44,7 @@ export const paramDef = {
 } as const;
 
 @Injectable()
-export default class extends Endpoint<typeof meta, typeof paramDef> {
+export default class extends Endpoint<typeof meta, typeof paramDef> { // eslint-disable-line import/no-default-export
 	constructor(
 		@Inject(DI.usersRepository)
 		private usersRepository: UsersRepository,
@@ -56,7 +56,7 @@ export default class extends Endpoint<typeof meta, typeof paramDef> {
 		private emailService: EmailService,
 		private userService: UserService,
 	) {
-		super(meta, paramDef, async (ps, me: MiUser) => {
+		super(meta, paramDef, async (ps, me) => {
 			const user = await this.usersRepository.findOneBy({
 				id: ps.applicationId,
 				host: IsNull(),

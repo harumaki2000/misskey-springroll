@@ -38,3 +38,4 @@ services:
 #    volumes:
 #      - ./meili_data:/meili_data
 
+

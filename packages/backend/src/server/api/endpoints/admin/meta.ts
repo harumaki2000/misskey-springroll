@@ -42,6 +42,10 @@ export const meta = {
 				type: 'boolean',
 				optional: false, nullable: false,
 			},
+			applicationExpiryDays: {
+				type: 'integer',
+				optional: false, nullable: false,
+			},
 			enableHcaptcha: {
 				type: 'boolean',
 				optional: false, nullable: false,
@@ -672,6 +676,7 @@ export default class extends Endpoint<typeof meta, typeof paramDef> { // eslint-
 				emailRequiredForSignup: instance.emailRequiredForSignup,
 				requireApplicationForSignup: instance.requireApplicationForSignup,
 			requireApplicationReason: instance.requireApplicationReason,
+			applicationExpiryDays: instance.applicationExpiryDays,
 				enableHcaptcha: instance.enableHcaptcha,
 				hcaptchaSiteKey: instance.hcaptchaSiteKey,
 				enableMcaptcha: instance.enableMcaptcha,

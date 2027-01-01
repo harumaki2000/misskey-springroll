@@ -412,6 +412,9 @@ export type ModerationLogPayloads = {
 	};
 	rejectUserApplication: {
 		applicationId: string;
+		username?: string;
+		email?: string | null;
+		reason?: string | null;
 	};
 };
 

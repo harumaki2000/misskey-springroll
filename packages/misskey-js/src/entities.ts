@@ -138,6 +138,8 @@ export type SignupPendingRequest = {
 export type SignupPendingResponse = {
 	id: User['id'],
 	i: string,
+} | {
+	approvalPending: true,
 };
 
 export type SigninFlowRequest = {

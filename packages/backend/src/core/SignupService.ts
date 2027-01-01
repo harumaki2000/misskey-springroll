@@ -83,7 +83,9 @@ export class SignupService {
 		const secret = generateNativeUserToken();
 
 		// Check username duplication
-		if (await this.usersRepository.exists({ where: { usernameLower: username.toLowerCase(), host: IsNull() } })) {
+		// 却下・期限切れで削除中（isDeleted）のアカウントは、物理削除の完了を待たずに再申請できるようにする。
+		// 通常削除されたusernameは used_username 側で引き続き弾かれる。
+		if (await this.usersRepository.exists({ where: { usernameLower: username.toLowerCase(), host: IsNull(), isDeleted: false } })) {
 			throw new Error('DUPLICATED_USERNAME');
 		}
 
@@ -137,6 +139,7 @@ export class SignupService {
 			const exist = await transactionalEntityManager.findOneBy(MiUser, {
 				usernameLower: username.toLowerCase(),
 				host: IsNull(),
+				isDeleted: false,
 			});
 
 			if (exist) throw new Error(' the username is already used');

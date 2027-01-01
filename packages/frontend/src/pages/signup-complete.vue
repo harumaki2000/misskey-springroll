@@ -11,12 +11,22 @@ SPDX-License-Identifier: AGPL-3.0-only
 				<i class="ti ti-user-check"></i>
 			</div>
 			<div class="_gaps_m" style="padding: 32px;">
-				<div>{{ i18n.tsx.clickToFinishEmailVerification({ ok: i18n.ts.gotIt }) }}</div>
-				<div>
-					<MkButton gradate large rounded type="submit" :disabled="submitting" data-testid="admin-ok" style="margin: 0 auto;">
-						{{ submitting ? i18n.ts.processing : i18n.ts.gotIt }}<MkEllipsis v-if="submitting"/>
-					</MkButton>
-				</div>
+				<template v-if="approvalPending">
+					<div>{{ i18n.ts.emailVerifiedApprovalPending }}</div>
+					<div>
+						<MkButton gradate large rounded style="margin: 0 auto;" @click="goTop">
+							{{ i18n.ts.gotIt }}
+						</MkButton>
+					</div>
+				</template>
+				<template v-else>
+					<div>{{ i18n.tsx.clickToFinishEmailVerification({ ok: i18n.ts.gotIt }) }}</div>
+					<div>
+						<MkButton gradate large rounded type="submit" :disabled="submitting" data-testid="admin-ok" style="margin: 0 auto;">
+							{{ submitting ? i18n.ts.processing : i18n.ts.gotIt }}<MkEllipsis v-if="submitting"/>
+						</MkButton>
+					</div>
+				</template>
 			</div>
 		</form>
 	</div>
@@ -32,10 +42,15 @@ import { misskeyApi } from '@/utility/misskey-api.js';
 import { login } from '@/accounts.js';
 
 const submitting = ref(false);
+const approvalPending = ref(false);
 
 const props = defineProps<{
 	code: string;
 }>();
+
+function goTop() {
+	window.location.href = '/';
+}
 
 function submit() {
 	if (submitting.value) return;
@@ -44,6 +59,11 @@ function submit() {
 	misskeyApi('signup-pending', {
 		code: props.code,
 	}).then(res => {
+		if (!('i' in res)) {
+			submitting.value = false;
+			approvalPending.value = true;
+			return;
+		}
 		return login(res.i, '/');
 	}).catch(() => {
 		submitting.value = false;

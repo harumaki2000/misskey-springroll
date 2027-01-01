@@ -47,6 +47,13 @@ const userIsDeleted = {
 	kind: 'permission',
 } as const;
 
+const accountNotApproved = {
+	message: 'Your account is not approved yet.',
+	code: 'ACCOUNT_NOT_APPROVED',
+	id: 'a88d7683-a84b-4952-b575-2751e4efba6c',
+	kind: 'permission',
+} as const;
+
 const MULTIPART_LIMIT_ERROR_CODES = new Set(['FST_PARTS_LIMIT', 'FST_FIELDS_LIMIT', 'FST_FILES_LIMIT']);
 
 function getMultipartErrorStatusCode(err: unknown): 400 | 413 {
@@ -454,12 +461,7 @@ export class ApiCallService implements OnApplicationShutdown {
 		}
 
 		if (user != null && !user.approved && this.meta.requireApplicationForSignup && this.meta.rootUserId !== user.id) {
-			throw new ApiError({
-				message: 'Your account is not approved yet.',
-				code: 'ACCOUNT_NOT_APPROVED',
-				id: 'b2c3d4e5-6f7a-4b8c-9d0e-1f2a3b4c5d6e',
-				kind: 'permission',
-			});
+			throw new ApiError(accountNotApproved);
 		}
 
 		if (ep.meta.secure && !isSecure) {

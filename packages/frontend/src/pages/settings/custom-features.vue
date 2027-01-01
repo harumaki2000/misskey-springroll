@@ -4,11 +4,11 @@ SPDX-License-Identifier: AGPL-3.0-only
 -->
 
 <template>
-<PageWithHeader :tabs="headerTabs">
-	<div class="_spacer" style="--MI_SPACER-w: 700px; --MI_SPACER-min: 16px; --MI_SPACER-max: 32px;">
-		<div class="_gaps_m">
+<SearchMarker path="/settings/custom-features" :label="i18n.ts.springrollSettings" :keywords="['custom', 'features', 'reaction', 'star']" icon="ti ti-sparkles">
+	<div class="_gaps_m">
+		<FormSection first>
+			<template #label><SearchLabel>{{ i18n.ts.noteStarReaction }}</SearchLabel></template>
 			<div class="_gaps_s">
-				<div>{{ i18n.ts.noteStarReaction }}</div>
 				<div class="_buttons">
 					<MkButton inline @click="chooseNoteStarReaction">
 						<template #icon><MkReactionIcon :reaction="noteStarReactionPreview" noStyle></MkReactionIcon></template>
@@ -16,16 +16,17 @@ SPDX-License-Identifier: AGPL-3.0-only
 					</MkButton>
 					<MkButton inline subtle @click="resetNoteStarReaction">{{ i18n.ts.reset }}</MkButton>
 				</div>
-				<div>{{ i18n.ts.noteStarReactionDescription }}</div>
+				<SearchText>{{ i18n.ts.noteStarReactionDescription }}</SearchText>
 			</div>
-		</div>
+		</FormSection>
 	</div>
-</PageWithHeader>
+</SearchMarker>
 </template>
 
 <script lang="ts" setup>
 import { computed } from 'vue';
 import MkButton from '@/components/MkButton.vue';
+import FormSection from '@/components/form/section.vue';
 import MkReactionIcon from '@/components/MkReactionIcon.vue';
 import { i18n } from '@/i18n.js';
 import { definePage } from '@/page.js';
@@ -50,8 +51,6 @@ function resetNoteStarReaction() {
 	if (isNoteStarReactionDefault.value) return;
 	noteStarReaction.value = DEFAULT_NOTE_STAR_REACTION;
 }
-
-const headerTabs = computed(() => []);
 
 definePage(() => ({
 	title: i18n.ts.springrollSettings,

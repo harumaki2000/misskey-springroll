@@ -118,8 +118,8 @@ const menuDef = computed<SuperMenuDef[]>(() => [{
 	}, {
 		icon: 'ti ti-sparkles',
 		text: i18n.ts.springrollSettings,
-		to: '/settings/springroll',
-		active: currentPage.value?.route.name === 'springroll',
+		to: '/settings/custom-features',
+		active: currentPage.value?.route.name === 'customFeatures',
 	}, {
 		icon: 'ti ti-palette',
 		text: i18n.ts.theme,

@@ -16,6 +16,7 @@ import { ApiError } from '@/server/api/error.js';
 
 export const meta = {
 	tags: ['admin'],
+
 	requireCredential: true,
 	requireModerator: true,
 	secure: true,
@@ -44,7 +45,7 @@ export const paramDef = {
 } as const;
 
 @Injectable()
-export default class extends Endpoint<typeof meta, typeof paramDef> {
+export default class extends Endpoint<typeof meta, typeof paramDef> { // eslint-disable-line import/no-default-export
 	constructor(
 		@Inject(DI.meta)
 		private instanceMeta: MiMeta,
@@ -97,9 +98,9 @@ export default class extends Endpoint<typeof meta, typeof paramDef> {
 				throw err;
 			}
 			// usernameを解放して再申請できるようにする
-			await this.usedUsernamesRepository.delete({ username: user.usernameLower });
+			await this.usedUsernamesRepository.delete({ username: user.username.toLowerCase() });
 
-			this.moderationLogService.log(me, 'rejectUserApplication', { applicationId: user.id });
+			this.moderationLogService.log(me, 'rejectUserApplication', { applicationId: user.id, username: user.username, email, reason: user.signupReason });
 
 			if (email) {
 				this.emailService.sendEmail(email, 'Account declined',

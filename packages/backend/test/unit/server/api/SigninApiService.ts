@@ -96,7 +96,7 @@ describe('SigninApiService', () => {
 });
 
 describe('SigninWithPasskeyApiService', () => {
-	function createService(user: MiLocalUser | null) {
+	function createService(user: MiLocalUser | null, meta: Partial<MiMeta> = {}) {
 		const usersRepository = { findOneBy: vi.fn(async () => user) };
 		const userProfilesRepository = { findOneByOrFail: vi.fn(async () => ({ userId: user?.id, usePasswordLessLogin: false })) };
 		const signinsRepository = { insert: vi.fn(async () => {}) };
@@ -105,6 +105,7 @@ describe('SigninWithPasskeyApiService', () => {
 
 		return new SigninWithPasskeyApiService(
 			config,
+			meta as MiMeta,
 			usersRepository as unknown as UsersRepository,
 			userProfilesRepository as unknown as UserProfilesRepository,
 			signinsRepository as unknown as SigninsRepository,
@@ -142,5 +143,12 @@ describe('SigninWithPasskeyApiService', () => {
 
 		expect(reply.statusCode).toBe(403);
 		expect(res).toEqual({ error: { id: '652f899f-66d4-490e-993e-6606c8ec04c3' } });
+	});
+
+	test('rejects an unapproved user while application approval is required', async () => {
+		const { reply, res } = await signin(createService(createUser({ approved: false }), { requireApplicationForSignup: true }));
+
+		expect(reply.statusCode).toBe(403);
+		expect(res).toEqual({ error: { id: '45db4c1b-9d92-4bde-988e-84accc9eb86b' } });
 	});
 });

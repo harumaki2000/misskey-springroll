@@ -143,7 +143,7 @@ export class SigninApiService {
 
 		if (!user.approved && this.meta.requireApplicationForSignup) {
 			return error(403, {
-				id: 'a1b2c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d',
+				id: '45db4c1b-9d92-4bde-988e-84accc9eb86b',
 			});
 		}
 
